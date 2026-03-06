@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حقيبة المدرب - الرخصة المهنية للمعلمين</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+
+  :root {
+    --primary: #1a2e5a;
+    --primary-light: #2a4a8a;
+    --accent: #00c6a7;
+    --accent2: #ff6b35;
+    --gold: #f4b942;
+    --bg: #f0f4f8;
+    --white: #ffffff;
+    --gray: #6b7a99;
+    --light-gray: #e8eef5;
+    --dark: #0d1b3e;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    --shadow: 0 4px 20px rgba(26,46,90,0.12);
+    --shadow-lg: 0 8px 40px rgba(26,46,90,0.18);
+    --radius: 16px;
+    --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--primary);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(0,198,167,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(244,185,66,0.1) 0%, transparent 40%);
+  }
+
+  .header-inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 36px;
+    text-align: center;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(0,198,167,0.2);
+    border: 1px solid rgba(0,198,167,0.4);
+    color: var(--accent);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .header-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .header-title span {
+    color: var(--gold);
+  }
+
+  .header-subtitle {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 28px;
+  }
+
+  .header-stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 8px 20px;
+    color: white;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stat-chip .stat-num {
+    font-weight: 800;
+    color: var(--gold);
+    font-size: 16px;
+  }
+
+  /* ===== NAV TABS ===== */
+  .nav-tabs {
+    background: var(--white);
+    border-bottom: 2px solid var(--light-gray);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+
+  .nav-tabs-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-tabs-inner::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    padding: 16px 24px;
+    border: none;
+    background: none;
+    color: var(--gray);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab-btn:hover { color: var(--primary); }
+  
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab-btn .tab-icon {
+    font-size: 18px;
+  }
+
+  /* ===== EXAM START BTN ===== */
+  .exam-cta {
+    background: linear-gradient(135deg, var(--accent2), #ff8c42);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto;
+    transition: var(--transition);
+    box-shadow: 0 4px 20px rgba(255,107,53,0.4);
+    animation: pulse-btn 2s infinite;
+  }
+
+  @keyframes pulse-btn {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 20px rgba(255,107,53,0.4); }
+    50% { transform: scale(1.03); box-shadow: 0 6px 30px rgba(255,107,53,0.6); }
+  }
+
+  .exam-cta:hover {
+    animation: none;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,107,53,0.5);
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ===== DOMAINS GRID ===== */
+  .domains-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .domain-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 2px solid transparent;
+  }
+
+  .domain-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent);
+  }
+
+  .domain-header {
+    padding: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    user-select: none;
+  }
+
+  .domain-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .domain-1 .domain-icon { background: linear-gradient(135deg, #667eea, #764ba2); }
+  .domain-2 .domain-icon { background: linear-gradient(135deg, #f093fb, #f5576c); }
+  .domain-3 .domain-icon { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+
+  .domain-info { flex: 1; }
+
+  .domain-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .domain-meta {
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  .domain-weight {
+    background: var(--light-gray);
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .domain-arrow {
+    font-size: 20px;
+    color: var(--gray);
+    transition: var(--transition);
+  }
+
+  .domain-card.open .domain-arrow { transform: rotate(90deg); }
+
+  .domain-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--light-gray);
+  }
+
+  .domain-card.open .domain-body { display: block; }
+
+  /* Standards */
+  .standard-item {
+    margin-top: 12px;
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .standard-header {
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg);
+    user-select: none;
+    transition: var(--transition);
+  }
+
+  .standard-header:hover { background: var(--light-gray); }
+
+  .standard-num {
+    background: var(--primary);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .standard-name {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .standard-weight-badge {
+    background: rgba(0,198,167,0.15);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .standard-body {
+    display: none;
+    padding: 16px;
+    background: white;
+  }
+
+  .standard-item.open .standard-body { display: block; }
+
+  .standard-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 16px;
+  }
+
+  .indicators-list {
+    list-style: none;
+  }
+
+  .indicators-list li {
+    padding: 10px 14px;
+    background: var(--bg);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--primary);
+    border-right: 3px solid var(--accent);
+  }
+
+  /* Strategy box */
+  .strategy-box {
+    background: linear-gradient(135deg, rgba(244,185,66,0.1), rgba(255,107,53,0.1));
+    border: 1px solid rgba(244,185,66,0.3);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+
+  .strategy-box h4 {
+    color: var(--accent2);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .strategy-box ul {
+    list-style: none;
+  }
+
+  .strategy-box ul li {
+    font-size: 13px;
+    color: #444;
+    padding: 4px 0;
+    padding-right: 16px;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .strategy-box ul li::before {
+    content: '⚡';
+    position: absolute;
+    right: 0;
+    font-size: 11px;
+  }
+
+  /* ===== QUICK STRATEGIES SECTION ===== */
+  .strategies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .strategy-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border-right: 4px solid var(--accent);
+    transition: var(--transition);
+  }
+
+  .strategy-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .strategy-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .strategy-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #555;
+  }
+
+  .key-tag {
+    display: inline-block;
+    background: var(--light-gray);
+    color: var(--primary);
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 10px;
+    margin-left: 4px;
+  }
+
+  /* ===== EXAM INTERFACE ===== */
+  #exam-section {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 1000;
+    overflow-y: auto;
+    direction: rtl;
+  }
+
+  #exam-section.active { display: block; }
+
+  .exam-header {
+    background: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .exam-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .close-exam-btn {
+    background: var(--light-gray);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--gray);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .close-exam-btn:hover { background: #dde3ed; color: var(--primary); }
+
+  .exam-progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--light-gray);
+    border-radius: 50px;
+    overflow: hidden;
+  }
+
+  .exam-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--primary-light));
+    border-radius: 50px;
+    transition: width 0.4s ease;
+  }
+
+  .exam-counter {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+
+  .exam-timer {
+    background: var(--primary);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .exam-timer.warning { background: var(--warning); }
+  .exam-timer.danger { background: var(--danger); animation: blink 1s infinite; }
+
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+  .exam-body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  .question-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-num-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--primary);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .question-text {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--dark);
+    margin-bottom: 24px;
+  }
+
+  .options-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .option-btn {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 2px solid var(--light-gray);
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--primary);
+    cursor: pointer;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+  }
+
+  .option-btn:hover:not(.disabled) {
+    border-color: var(--primary-light);
+    background: white;
+    transform: translateX(-4px);
+  }
+
+  .option-letter {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--white);
+    border: 2px solid var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+
+  .option-btn.selected { border-color: var(--primary); background: rgba(26,46,90,0.05); }
+  .option-btn.selected .option-letter { background: var(--primary); color: white; border-color: var(--primary); }
+
+  .option-btn.correct { border-color: var(--success); background: rgba(39,174,96,0.08); }
+  .option-btn.correct .option-letter { background: var(--success); color: white; border-color: var(--success); }
+
+  .option-btn.wrong { border-color: var(--danger); background: rgba(231,76,60,0.08); }
+  .option-btn.wrong .option-letter { background: var(--danger); color: white; border-color: var(--danger); }
+
+  .option-btn.disabled { cursor: default; }
+
+  .answer-reveal {
+    background: linear-gradient(135deg, rgba(0,198,167,0.08), rgba(26,46,90,0.05));
+    border: 1px solid rgba(0,198,167,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+    animation: fadeIn 0.4s ease;
+    display: none;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .answer-reveal.show { display: block; }
+
+  .answer-reveal h4 {
+    color: var(--success);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .answer-reveal p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #444;
+  }
+
+  .strategy-reveal {
+    background: rgba(244,185,66,0.1);
+    border: 1px solid rgba(244,185,66,0.3);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .strategy-reveal h5 {
+    color: var(--accent2);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .strategy-reveal p {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  .exam-nav {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,46,90,0.3); }
+
+  .btn-secondary {
+    background: var(--white);
+    color: var(--primary);
+    border: 2px solid var(--light-gray);
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-secondary:hover { border-color: var(--primary); }
+
+  .skip-btn {
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 8px 12px;
+    transition: var(--transition);
+  }
+
+  .skip-btn:hover { color: var(--primary); }
+
+  /* ===== RESULTS ===== */
+  .results-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    max-width: 600px;
+    margin: 40px auto;
+  }
+
+  .results-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .results-circle::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) var(--pct, 0%), var(--light-gray) 0%);
+  }
+
+  .results-circle-inner {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .results-score {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .results-total {
+    font-size: 14px;
+    color: var(--gray);
+  }
+
+  .results-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .results-subtitle {
+    font-size: 15px;
+    color: var(--gray);
+    margin-bottom: 24px;
+  }
+
+  .results-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .breakdown-item {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 16px 8px;
+  }
+
+  .breakdown-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .breakdown-num.correct { color: var(--success); }
+  .breakdown-num.wrong { color: var(--danger); }
+  .breakdown-num.skip { color: var(--warning); }
+
+  .breakdown-label {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  .results-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ===== REVIEW SECTION ===== */
+  .review-question {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-right: 4px solid var(--light-gray);
+  }
+
+  .review-question.answered-correct { border-right-color: var(--success); }
+  .review-question.answered-wrong { border-right-color: var(--danger); }
+  .review-question.skipped { border-right-color: var(--warning); }
+
+  .review-q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .review-status-badge {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-correct { background: rgba(39,174,96,0.15); color: var(--success); }
+  .badge-wrong { background: rgba(231,76,60,0.15); color: var(--danger); }
+  .badge-skip { background: rgba(243,156,18,0.15); color: var(--warning); }
+
+  .review-q-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .review-options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+
+  .review-option {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .review-option.correct-opt { background: rgba(39,174,96,0.1); color: var(--success); font-weight: 600; }
+  .review-option.wrong-opt { background: rgba(231,76,60,0.08); color: var(--danger); }
+  .review-option.neutral-opt { background: var(--bg); color: var(--gray); }
+
+  .review-answer-box {
+    background: rgba(0,198,167,0.06);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12px;
+    color: #444;
+    line-height: 1.7;
+    border: 1px solid rgba(0,198,167,0.2);
+  }
+
+  /* ===== CONTACT SECTION ===== */
+  .contact-section {
+    background: linear-gradient(135deg, var(--primary), var(--dark));
+    border-radius: var(--radius);
+    padding: 40px;
+    text-align: center;
+    color: white;
+    margin-top: 32px;
+  }
+
+  .contact-section h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .contact-section p { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 28px; }
+
+  .contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+    transition: var(--transition);
+    font-size: 14px;
+  }
+
+  .contact-item:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+  }
+
+  .contact-icon { font-size: 22px; }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    padding: 24px;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 40px;
+  }
+
+  .site-footer strong { color: var(--gold); }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    margin-bottom: 24px;
+  }
+
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .section-header p {
+    font-size: 14px;
+    color: var(--gray);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .header-stats { gap: 12px; }
+    .exam-body { padding: 16px; }
+    .question-card { padding: 20px; }
+    .results-breakdown { grid-template-columns: repeat(3, 1fr); }
+    .results-card { padding: 24px; }
+  }
+
+  /* Loading overlay */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,27,62,0.9);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    color: white;
+  }
+
+  .loading-overlay.show { display: flex; }
+
+  .loader {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(0,198,167,0.3);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Theory cards */
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .theory-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theory-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--theory-color, var(--accent));
+  }
+
+  .theory-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+  .theory-name {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--primary);
+  }
+
+  .theory-founder {
+    font-size: 12px;
+    color: var(--gray);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .theory-points { list-style: none; }
+
+  .theory-points li {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #444;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--light-gray);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .theory-points li:last-child { border-bottom: none; }
+
+  .theory-points li::before { content: '●'; font-size: 8px; color: var(--accent); margin-top: 6px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loader"></div>
+  <p style="font-size:16px;font-weight:600;">جاري تجهيز الاختبار...</p>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-pattern"></div>
+  <div class="header-inner">
+    <div class="header-badge">🎓 هيئة تقويم التعليم والتدريب</div>
+    <h1 class="header-title">حقيبة المدرب<br><span>للرخصة المهنية للمعلمين</span></h1>
+    <p class="header-subtitle">منصة تدريبية تفاعلية شاملة — المعايير · الاستراتيجيات · بنك الأسئلة</p>
+    <div class="header-stats">
+      <div class="stat-chip">📚 <span class="stat-num">3</span> مجالات رئيسية</div>
+      <div class="stat-chip">⭐ <span class="stat-num">10</span> معايير عامة</div>
+      <div class="stat-chip">❓ <span class="stat-num">172+</span> سؤالاً تدريبياً</div>
+      <div class="stat-chip">🎯 <span class="stat-num">100%</span> متوافق مع المعايير</div>
+    </div>
+  </div>
+</header>
+
+<!-- Nav -->
+<nav class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" onclick="showSection('content', this)">
+      <span class="tab-icon">📖</span> المحتوى النظري
+    </button>
+    <button class="tab-btn" onclick="showSection('theories', this)">
+      <span class="tab-icon">🧠</span> نظريات التعلم
+    </button>
+    <button class="tab-btn" onclick="showSection('strategies', this)">
+      <span class="tab-icon">⚡</span> استراتيجيات الحل السريع
+    </button>
+    <button class="tab-btn" onclick="showSection('about', this)">
+      <span class="tab-icon">👤</span> تواصل
+    </button>
+  </div>
+</nav>
+
+<!-- Exam CTA Bar -->
+<div style="background:white;padding:16px 24px;border-bottom:2px solid var(--light-gray);text-align:center;">
+  <button class="exam-cta" onclick="startExam()">
+    🚀 ابدأ الاختبار التفاعلي (120 سؤالاً عشوائياً)
+  </button>
+</div>
+
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- Content Section -->
+  <section id="section-content" class="section active">
+    <div class="section-header">
+      <h2>📖 المجالات والمعايير التربوية</h2>
+      <p>اضغط على أي مجال لاستعراض معاييره ومؤشراته التفصيلية</p>
+    </div>
+    <div class="domains-grid" id="domainsGrid"></div>
+  </section>
+
+  <!-- Theories Section -->
+  <section id="section-theories" class="section">
+    <div class="section-header">
+      <h2>🧠 نظريات التعلم والنمو</h2>
+      <p>المرجع النظري لأسئلة الرخصة المهنية مع التطبيقات الصفية</p>
+    </div>
+    <div class="theory-grid" id="theoriesGrid"></div>
+  </section>
+
+  <!-- Strategies Section -->
+  <section id="section-strategies" class="section">
+    <div class="section-header">
+      <h2>⚡ استراتيجيات الحل السريع والمفاتيح الذهنية</h2>
+      <p>تقنيات مجربة لحل أسئلة الاختبار في أقل وقت ممكن</p>
+    </div>
+    <div class="strategies-grid" id="strategiesGrid"></div>
+  </section>
+
+  <!-- About Section -->
+  <section id="section-about" class="section">
+    <div class="contact-section">
+      <h2>إعداد باحث الدكتوراه</h2>
+      <p style="font-size:20px;font-weight:800;color:var(--gold);margin:8px 0 16px;">سعيد بن محمد بن ربيع الغامدي</p>
+      <p>للتواصل والاستفسار عن حقيبة المدرب للرخصة المهنية</p>
+      <div class="contact-grid">
+        <a href="https://x.com/SaeedALGhamdi_3" target="_blank" class="contact-item">
+          <span class="contact-icon">𝕏</span>
+          <div>
+            <div style="font-weight:700;font-size:13px;">منصة X (تويتر)</div>
+            <div style="font-size:12px;opacity:0.7;">@SaeedALGhamdi_3</div>
+          </div>
+        </a>
+        <a href="mailto:sss.33.33@hotmail.com" class="contact-item">
+          <span class="contact-icon">📧</span>
+          <div>
+            <div style="font-weight:700;font-size:13px;">البريد الإلكتروني</div>
+            <div style="font-size:12px;opacity:0.7;">sss.33.33@hotmail.com</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- EXAM SECTION (Overlay) -->
+<div id="exam-section">
+  <!-- Exam Header -->
+  <div class="exam-header">
+    <div class="exam-header-left">
+      <button class="close-exam-btn" onclick="confirmCloseExam()">✖ إنهاء</button>
+      <div style="flex:1">
+        <div class="exam-progress-bar">
+          <div class="exam-progress-fill" id="examProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+      <span class="exam-counter" id="examCounter">1 / 120</span>
+    </div>
+    <div class="exam-timer" id="examTimer">150:00</div>
+  </div>
+
+  <!-- Exam Body -->
+  <div class="exam-body">
+    <div id="questionArea"></div>
+    <div class="exam-nav">
+      <button class="btn-secondary" id="prevBtn" onclick="prevQuestion()" style="display:none">
+        ← السابق
+      </button>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="skip-btn" id="skipBtn" onclick="skipQuestion()">تخطي →</button>
+        <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">التالي →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="resultsArea" style="display:none;padding:24px">
+    <!-- Filled dynamically -->
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <p>إعداد باحث الدكتوراه: <strong>سعيد بن محمد بن ربيع الغامدي</strong></p>
+  <p style="margin-top:6px;font-size:12px;">حقيبة المدرب للرخصة المهنية للمعلمين — جميع المحتويات محمية © 2025</p>
+</footer>
+
+<script>
+// ==================== DATA ====================
+
+const DOMAINS = [
+  {
+    id: 1,
+    name: 'القيم والمسؤوليات المهنية',
+    icon: '🌟',
+    weight: '21%',
+    color: 'domain-1',
+    standards: [
+      {
+        num: '1',
+        name: 'الالتزام بالقيم الإسلامية الوسطية وأخالقيات المهنة وتعزيز الهوية الوطنية',
+        weight: '8%',
+        desc: 'يلتزم المعلم بالقيم الإسلامية الوسطية، ويعزز الهوية الوطنية والتنوع الثقافي، ويتقيد بالأخلاق المهنية والسياسات التعليمية.',
+        indicators: [
+          'الالتزام بالقيم الإسلامية الوسطية في المواقف التعليمية',
+          'تعزيز الهوية الوطنية والتنوع الثقافي بأساليب تعليمية مدمجة',
+          'الالتزام بالأخلاق المهنية والسياسات واللوائح التعليمية'
+        ],
+        strategies: [
+          'ابحث عن الخيار الذي يجمع بين القيمة والممارسة التعليمية',
+          'الخيار الصحيح يدمج القيم في الأنشطة اليومية لا في فعاليات منفصلة',
+          'تجنب الخيارات التي تعزل المكون الديني أو الوطني عن السياق التعليمي'
+        ]
+      },
+      {
+        num: '2',
+        name: 'التطوير المهني المستمر',
+        weight: '5%',
+        desc: 'يضع المعلم خططاً لتطوير أدائه المهني في ضوء المعايير المهنية ويطبقها فعلياً.',
+        indicators: [
+          'وضع خطة لتطوير الأداء المهني في ضوء المعايير المهنية',
+          'تطوير الأداء المهني من خلال التأمل الذاتي وتقويم الزملاء والخبراء',
+          'الاستفادة من التغذية الراجعة لتحسين الممارسة التدريسية'
+        ],
+        strategies: [
+          'زيارات الزملاء الخبراء = الاطلاع على الأساليب التدريسية المجربة',
+          'التأمل الذاتي يسبق وضع خطة التطوير',
+          'التطوير المهني مستمر ومبني على الأدلة وليس عشوائياً'
+        ]
+      },
+      {
+        num: '3',
+        name: 'التفاعل المهني مع التربويين والمجتمع',
+        weight: '8%',
+        desc: 'يتفاعل المعلم مع مجتمعات التعلم المهني وأولياء الأمور والمجتمع المحلي.',
+        indicators: [
+          'التفاعل مع مجتمعات التعلم المهني وتبادل الخبرات',
+          'التواصل الفعّال وبناء شراكة مع أولياء الأمور',
+          'التفاعل مع المجتمع المحلي لدعم التعلم'
+        ],
+        strategies: [
+          'مقابلة ولي الأمر: ابدأ بالاستماع وإتاحة التعبير عن المشاعر',
+          'مجتمعات التعلم المهني: الهدف الأساسي تحسين الممارسة لجميع المستويات',
+          'في شؤون الطلاب: ارجع لإدارة المدرسة أولاً'
+        ]
+      }
+    ]
+  },
+  {
+    id: 2,
+    name: 'المعرفة المهنية',
+    icon: '📚',
+    weight: '40%',
+    color: 'domain-2',
+    standards: [
+      {
+        num: '4',
+        name: 'الإلمام بالمهارات اللغوية والكمية',
+        weight: '17%',
+        desc: 'يتمكن المعلم من المهارات اللغوية (قراءة، كتابة، تعبير) والمهارات الكمية والإحصائية.',
+        indicators: [
+          'استيعاب النص المسموع والمقروء وتحديد أفكاره الرئيسية والفرعية',
+          'التعبير الكتابي الصحيح ومراعاة الكتابة الإملائية السليمة',
+          'بنية الأعداد والعمليات الحسابية ومفاهيم القياس',
+          'جمع البيانات وتحليلها وتفسير الرسوم البيانية'
+        ],
+        strategies: [
+          'الفكرة الرئيسة: الخيار الذي يلخص "سبب" لا "موضوع" فحسب',
+          'المنوال = الأكثر تكراراً | الوسيط = الأوسط بعد الترتيب | المتوسط = المجموع ÷ العدد',
+          'معامل الصعوبة: عالٍ = سهل | منخفض = صعب | المقبول 0.3-0.7',
+          'الرسم البياني الطردي يصعد لليمين، العكسي ينحدر لليمين'
+        ]
+      },
+      {
+        num: '5',
+        name: 'المعرفة بالمتعلم وكيفية تعلمه',
+        weight: '15%',
+        desc: 'يعرف المعلم خصائص نمو المتعلمين وكيفية تعلمهم والفروق الفردية بينهم.',
+        indicators: [
+          'خصائص النمو وأثرها في التعلم في مراحل مختلفة',
+          'الفروق الفردية وكيفية مراعاتها في التعليم',
+          'كيفية تعلم المتعلمين وأساليب التعلم المتنوعة',
+          'خصائص ذوي الاحتياجات الخاصة واستراتيجيات تعليمهم'
+        ],
+        strategies: [
+          'بياجيه: التمثل (استخدام المعرفة القديمة) vs الموائمة (تعديل المعرفة)',
+          'مرحلة (7-11) = العمليات الحسية (ابتدائي 3-6)',
+          'فيجوتسكي: ZPD = المنطقة بين ما يعرفه وما يحتاج مساعدة لتعلمه',
+          'ذوو التوحد = بيئة منظمة وروتين واضح وجداول بصرية'
+        ]
+      },
+      {
+        num: '7',
+        name: 'المعرفة بطرق التدريس العامة',
+        weight: '8%',
+        desc: 'يتمكن المعلم من المداخل والطرق العامة للتدريس وتوظيفها بفاعلية.',
+        indicators: [
+          'المداخل العامة للتدريس (الاستقرائي، الاستنباطي، النشط)',
+          'طرق التدريس العامة وخصائص كل طريقة',
+          'التعلم التعاوني وأسسه وأدواره'
+        ],
+        strategies: [
+          'الرحلات المعرفية = بحث جماعي عبر الإنترنت في مصادر معدة مسبقاً',
+          'التعلم بالاستقصاء يركز على: المالحظة وتنظيم البيانات',
+          'دور المعلم في التعلم التعاوني = الميسر (يدعم ويوضح عند الحاجة)'
+        ]
+      }
+    ]
+  },
+  {
+    id: 3,
+    name: 'الممارسة المهنية',
+    icon: '🎯',
+    weight: '39%',
+    color: 'domain-3',
+    standards: [
+      {
+        num: '8',
+        name: 'التخطيط للتدريس وتنفيذه',
+        weight: '15%',
+        desc: 'يخطط المعلم للتدريس ويصمم برامج التعلم ويستخدم استراتيجيات متنوعة.',
+        indicators: [
+          'التخطيط للتدريس وكتابة الأهداف وفق تصنيف بلوم',
+          'تصميم برامج تعلم وفق خطة التدريس',
+          'التنوع في استخدام استراتيجيات التدريس',
+          'تنمية الأبعاد المشتركة في المناهج (التفكير الناقد والإبداعي)'
+        ],
+        strategies: [
+          'بلوم: تذكر←فهم←تطبيق←تحليل←تقويم←إبداع (الأعلى: نقد وتبرير = تقويم)',
+          'الأهداف النفس حركية العليا: ممارسة - إتقان - إبداع',
+          'التعلم الإبداعي: أعد كتابة/صمم/اقترح (ليس: اذكر/ارسم/اجب)',
+          'أسئلة التفكير الناقد: مفتوحة لا تبحث عن إجابة محددة'
+        ]
+      },
+      {
+        num: '9',
+        name: 'تهيئة بيئات تعلم تفاعلية وداعمة للمتعلم',
+        weight: '11%',
+        desc: 'يهيئ المعلم بيئة تعلم آمنة وجاذبة تعزز التفاعل وتدعم النمو.',
+        indicators: [
+          'تأسيس توقعات أداء عالية للمتعلمين',
+          'قيادة الأنشطة الصفية بفاعلية وإدارة الوقت',
+          'تهيئة بيئات تعلم آمنة وجاذبة تقوم على الثقة والاحترام',
+          'بناء ثقافة تواصل معززة للتعلم'
+        ],
+        strategies: [
+          'البيئة الآمنة: الخطوة الأولى = إشعار المعتدي بأن سلوكه مرفوض',
+          'إدارة عدم الانتباه: نشاط قصير لكسر الروتين ثم العودة للدرس',
+          'ترتيب المقاعد يعتمد على أنواع الأنشطة التعليمية المستخدمة',
+          'الدافع الإيجابي للطلاب الجيدين: تعليقات إيجابية فردية مخصصة'
+        ]
+      },
+      {
+        num: '10',
+        name: 'التقويم',
+        weight: '13%',
+        desc: 'يخطط المعلم للتقويم ويطبقه ويوظف نتائجه لتحسين التعلم.',
+        indicators: [
+          'التخطيط للتقويم وإعداد أدواته وفق أسس منهجية',
+          'تطبيق التقويم بأنواعه (تشخيصي، تكويني، ختامي)',
+          'توظيف التقويم في تحسين مسار التعلم',
+          'تفسير نتائج التقويم واستخدامها في القرارات التعليمية'
+        ],
+        strategies: [
+          'تشخيصي = قبل الوحدة (نقاط القوة والضعف والاحتياجات)',
+          'تكويني = أثناء التعلم (تغذية راجعة فورية)',
+          'ختامي = بعد الوحدة (الحكم على مستوى التحصيل)',
+          'أداء حقيقي = تطبيق المعرفة في سياق واقعي (نموذج توظيف)'
+        ]
+      }
+    ]
+  }
+];
+
+const THEORIES = [
+  {
+    name: 'النظرية البنائية',
+    founder: '🧑‍🔬 بياجيه / فيجوتسكي',
+    color: '#4facfe',
+    points: [
+      'المتعلم يبني المعرفة بنفسه عبر التفاعل مع البيئة',
+      'التمثل: استخدام المعرفة السابقة لمواقف جديدة',
+      'الموائمة: تعديل المعرفة عند مواجهة خبرة جديدة',
+      'ZPD: المنطقة القريبة للنمو (ما بين معرفة الطالب الحالية والمحتملة)',
+      'السقالات التعليمية: دعم مؤقت يُسحب تدريجياً'
+    ]
+  },
+  {
+    name: 'النظرية السلوكية',
+    founder: '🧑‍🔬 سكانر / بافلوف / ثورندايك',
+    color: '#f093fb',
+    points: [
+      'التعزيز الإيجابي: إضافة محفز محبب لتكرار السلوك',
+      'التعزيز السلبي: إزالة محفز مكروه لتكرار السلوك',
+      'العقاب الإيجابي: إضافة تكليف غير محبب لإيقاف السلوك',
+      'العقاب السلبي: سحب شيء محبب لإيقاف السلوك',
+      'الانطفاء: يحدث عند غياب التعزيز المستمر'
+    ]
+  },
+  {
+    name: 'النظرية المعرفية',
+    founder: '🧑‍🔬 أوزبل / بلوم / برونر',
+    color: '#43e97b',
+    points: [
+      'تركز على العمليات العقلية الداخلية (الفهم والتحليل)',
+      'التعلم ذو المعنى: ربط المعرفة الجديدة بالسابقة',
+      'التعلم الآلي: حفظ بدون فهم أو ربط',
+      'المنظمات المتقدمة: مقدمة تمهيدية تيسر الاستيعاب',
+      'تصنيف بلوم: تذكر←فهم←تطبيق←تحليل←تقويم←إبداع'
+    ]
+  },
+  {
+    name: 'النظرية الاجتماعية',
+    founder: '🧑‍🔬 بندورا / فيجوتسكي',
+    color: '#f6d365',
+    points: [
+      'التعلم بالنمذجة (المحاكاة والتقليد)',
+      'القدوة الاجتماعية تؤثر في اكتساب السلوكيات',
+      'الكفاءة الذاتية: اعتقاد الفرد بقدرته على أداء المهمة',
+      'التعلم التعاوني مبني على التفاعل الاجتماعي',
+      'السياق الاجتماعي عامل أساسي في النمو المعرفي'
+    ]
+  },
+  {
+    name: 'نظرية النمو (بياجيه)',
+    founder: '🧑‍🔬 جان بياجيه',
+    color: '#a18cd1',
+    points: [
+      'الحسية الحركية (0-2): التعلم عبر الحواس والحركة',
+      'ما قبل العمليات (2-7): التمركز حول الذات، عدم إدراك الاحتفاظ',
+      'العمليات الحسية (7-11): إدراك الاحتفاظ والمقلوبية، التصنيف',
+      'العمليات الصورية (12+): التجريد والتفكير الافتراضي',
+      'التوازن المعرفي: حالة الاتزان بين التمثل والموائمة'
+    ]
+  },
+  {
+    name: 'نظرية الذكاءات المتعددة',
+    founder: '🧑‍🔬 هاورد جاردنر',
+    color: '#ff9a9e',
+    points: [
+      '8 أنواع من الذكاء: لغوي، منطقي، مكاني، موسيقي...',
+      'كل طالب يمتلك مزيجاً فريداً من الذكاءات',
+      'التعليم يجب أن يخاطب أنواعاً متعددة من الذكاء',
+      'أساس التعليم المتمايز للفروق الفردية',
+      'الأنشطة المتنوعة تراعي التعلم متعدد الذكاءات'
+    ]
+  }
+];
+
+const STRATEGIES = [
+  {
+    title: '⚡ شفرة التقويم الزمني',
+    content: 'عند قراءة أي سؤال عن التقويم، ابحث عن الكلمة الزمنية: "قبل الوحدة" = تشخيصي، "أثناء التعلم/خلال" = تكويني، "بعد إنهاء/في النهاية" = ختامي.',
+    keys: ['تشخيصي', 'تكويني', 'ختامي']
+  },
+  {
+    title: '⚡ شفرة تصنيف بلوم',
+    content: 'اربط الأفعال بالمستويات: اذكر/عرّف = تذكر. اشرح/ميّز = فهم. طبّق/استخدم = تطبيق. حلّل/قارن = تحليل. نقد/برر = تقويم. صمم/اقترح = إبداع.',
+    keys: ['تذكر', 'تقويم', 'إبداع']
+  },
+  {
+    title: '⚡ شفرة النظريات التعليمية',
+    content: 'سلوكية = مثير واستجابة وتعزيز. معرفية = معالجة المعلومات وفهم. بنائية = الطالب يبني المعرفة بنفسه. اجتماعية = نمذجة وتقليد وقدوة.',
+    keys: ['سلوكية', 'بنائية', 'معرفية', 'اجتماعية']
+  },
+  {
+    title: '⚡ شفرة مراحل بياجيه',
+    content: 'صف 1-3 = ما قبل العمليات (2-7 سنة). صف 4-6 = عمليات حسية (7-11). إذا ذكر "روضة" أو "سنتان" = ما قبل العمليات. متوسط وثانوي = عمليات صورية.',
+    keys: ['بياجيه', 'مراحل النمو']
+  },
+  {
+    title: '⚡ شفرة التعزيز',
+    content: '"إضافة محبب" = تعزيز إيجابي. "إزالة مكروه" = تعزيز سلبي. "إضافة مكروه" = عقاب إيجابي. "سحب محبب" = عقاب سلبي. كلاهما يُكرر أو يُوقف السلوك.',
+    keys: ['تعزيز', 'عقاب', 'سكانر']
+  },
+  {
+    title: '⚡ شفرة المتوسطات الإحصائية',
+    content: 'المنوال = الأكثر تكراراً (لا يتأثر بالقيم المتطرفة). الوسيط = المنتصف بعد الترتيب. المتوسط = المجموع ÷ العدد (يتأثر بالقيم المتطرفة).',
+    keys: ['منوال', 'وسيط', 'متوسط']
+  },
+  {
+    title: '⚡ شفرة ZPD والسقالات',
+    content: 'ZPD (المنطقة القريبة للنمو) = ما بين ما يعرفه الطالب وحده وما يستطيع بمساعدة. السقالات = الدعم المؤقت الذي يُسحب تدريجياً عند الإتقان.',
+    keys: ['فيجوتسكي', 'ZPD', 'سقالات']
+  },
+  {
+    title: '⚡ شفرة أدوار المعلم',
+    content: 'في التعلم التعاوني = ميسر يدعم عند الحاجة. في التدريس المباشر = ناقل للمعرفة. في حل المشكلات = موجه لعمليات التفكير. في الاستقصاء = مصدر للأسئلة.',
+    keys: ['ميسر', 'موجه', 'ناقل']
+  },
+  {
+    title: '⚡ شفرة التعلم بالاستقصاء',
+    content: 'الاستقصاء يتطلب: مالحظة وتصنيف وقياس وتنبؤ. الأسئلة المحفزة = مفتوحة لا تبحث عن إجابة محددة. الطالب يصل للمعرفة بنفسه بتوجيه المعلم.',
+    keys: ['استقصاء', 'أسئلة مفتوحة']
+  },
+  {
+    title: '⚡ شفرة التعلم ذو المعنى',
+    content: 'أوزبل: التعلم ذو المعنى = ربط الجديد بالقديم. التعلم الآلي = حفظ بلا ربط. المنظم المتقدم = مقدمة تمهيدية للطلاب غير المعتادين على الموضوع.',
+    keys: ['أوزبل', 'معنى', 'حفظ آلي']
+  },
+  {
+    title: '⚡ شفرة الفروق الفردية',
+    content: 'الفروق بين الطلاب كمية (في الدرجة) لا نوعية. أكبر تباين: الانفعالي/الشخصي. أقل تباين: الجسمي. أكثر ثباتاً: الجسمي. أسرع تغيراً: الشخصي.',
+    keys: ['فروق فردية', 'تباين', 'ثبات']
+  },
+  {
+    title: '⚡ شفرة التقويم الأصيل',
+    content: 'يطبق الطالب المعرفة في سياق حقيقي = تقويم أصيل. ملف الإنجاز/بورتفوليو = يُظهر التطور عبر الزمن. الأداء الحقيقي = مهمات ذات معنى في الواقع.',
+    keys: ['تقويم أصيل', 'أداء', 'ملف إنجاز']
+  }
+];
+
+// ==================== QUESTION BANK ====================
+</script>
+<script id="qbankScript">
+const QUESTION_BANK = [{"q": "أراد معلم ترتيب البيئة الصفية للأطفال ذوي التوحد، وإن من أفضل الأساليب الرائدة عالميا لتحقيق ذلك أسلوب التعلم:", "options": {"أ": "المنظم", "ب": "العقلي", "ج": "الجماعي", "د": "غير المباشر"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) المنظم.", "strategy": "استراتيجية الحل (لتقليل الوقت): (الربط الشرطي للمصطلحات). بمجرد أن تقرأ كلمة \"توحد\"، يجب أن يستدعي عقلك تلقائياً مفاهيم مثل: (روتين، بيئة منظمة، جداول بصرية، تقليل المشتتات). بناءً على ذلك، تلتقط عينك الخيار \"المنظم\" في ثوانٍ دون الحاجة لتحليل بقية الخيارات الخاطئة أو المشتتة."}, {"q": "يمكن للمعلم تشجيع الطلاب على استخدام أسلوب تقويم الأقران بهدف:", "options": {"أ": "استثمار زمن الحصة الدراسية", "ب": "تعزيز العلاقات الاجتماعية بين الطلاب", "ج": "تعزيز قيمة اعتماد الطالب على الآخرين", "د": "جعل الطالب قادرا على نقد عمله وعمل الآخرين"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: د) جعل الطالب قادرا على نقد عمله وعمل الآخرين.", "strategy": "استراتيجية الحل (لتقليل الوقت): (استبعاد الأهداف السطحية). في أسئلة الأهداف التربوية، استبعد دائماً الخيارات الإدارية البحتة (استثمار الوقت) والخيارات السلبية (اعتماد الطالب على غيره). يتبقى لديك تعزيز العلاقات، وتطوير مهارة النقد. القاعدة الذهبية تقول: \"اختر الخيار الذي يبني مهارة تفكير عليا لدى ال"}, {"q": "يؤكد المشرف التربوي للأستاذ خالد على أهمية تزويد الطلاب بتغذية راجعة حول مستوى تقدمهم في إتقان المهارات والمفاهيم أثناء تعلم الوحدة الدراسية أي أنواع التقويم الأتية يساعد على تقديم التغذية الراجعة المطلوبة ؟", "options": {"أ": "التشخيصي", "ب": "التكويني", "ج": "النهائي", "د": "القبلي"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التكويني.", "strategy": "استراتيجية الحل (لتقليل الوقت): (صيد الكلمات المفتاحية الزمانية). هذا السؤال يجب ألا يستغرق أكثر من 5 ثوانٍ. الكلمة المفتاحية هنا هي (أثناء). في علم القياس والتقويم هناك مفاتيح ثابتة:"}, {"q": "أي من العبارات الآتية تمثل رأيا لا حقيقة؟", "options": {"أ": "أنزل القرآن بلسان عربي مبين", "ب": "تتفاوت درجات الحرارة بين منطقة وأخرى", "ج": "كثرة القراءة تسهم في نمو العقل وتزيد المعرفة", "د": "التسامح أجل الأخلاق التي يتصف بها الإنسان"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) التسامح أجل الأخلاق التي يتصف بها الإنسان.", "strategy": "استراتيجية الحل الخاطف: (قاعدة أفعل التفضيل). في أسئلة (الرأي مقابل الحقيقة)، ابحث فوراً عن الكلمات التي تحمل أحكاماً قيمية أو تفضيلية (أجلّ، أفضل، أجمل، أحسن، أعظم). الخيار الذي يحتويها هو الرأي المباشر، فاختره دون تردد."}, {"q": "طلب المعلم علي من طلابه أثناء انهماكهم في أنشطة... أن يوظفوا إستراتيجية التفكير الناقد... أفضل تطبيق لتحقيق ذلك:", "options": {"أ": "طرح قضايا نقاشية حول ذلك واقتراح بعض الحلول", "ب": "استثارة تفكير الطلاب من خلال التفكر في عملية تعلمهم", "ج": "تقسيم الطلاب إلى مجموعات وحثهم على جمع معلومات", "د": "تقويم عدد من المواقع الإلكترونية للتمييز بين المعلومات الصحيحة وغير الصحيحة"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د", "strategy": "استراتيجية الحل الخاطف: (الربط اللفظي المباشر). اربط دائماً مصطلح (التفكير الناقد) بأفعال مثل: (تقويم، تمييز، فحص، إصدار حكم، دحض). بمجرد رؤية كلمة \"تقويم\" و\"التمييز\" في الخيار (د)، تعلم أنه الجواب الصحيح."}, {"q": "تنمية مهارات الطالب في إدارة الوقت تتم من خلال:", "options": {"أ": "تدريبه على وضع خطة زمنية لتنفيذ الأنشطة", "ب": "إكسابه المهارات المعرفية المتعلقة بأهمية الوقت", "ج": "مساعدته على إنهاء النشاط في الوقت المحدد", "د": "منحه الحرية في تحديد الوقت لتنفيذ الأنشطة"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ", "strategy": "استراتيجية الحل الخاطف: (قاعدة الممارسة). أي سؤال يطلب \"تنمية مهارة\" (مهما كان نوعها)، استبعد فوراً الخيارات النظرية التلقينية، وابحث عن الخيار الذي يبدأ بـ (تدريب، ممارسة، تطبيق، أداء)."}, {"q": "قام أحد الطلاب بالاستهزاء بإجابة أحد زملائه فالإجراء الأنسب تربويا الذي يفترض أن يمارسه المعلم:", "options": {"أ": "تأديبه أمام زملائه", "ب": "تحويل السؤال اليه مباشرة", "ج": "إيقافه وطلب الاعتذار منه لزميله فورا", "د": "استدعاؤه على انفراد بعد الحصة وتوضيح خطأه"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج", "strategy": "استراتيجية الحل الخاطف: (معيار الضرر المباشر). إذا كان السلوك يمس كرامة طالب آخر أو يعرضه للأذى، الإجراء يجب أن يحتوي على كلمة (فوراً) مع رد اعتبار. استبعد خيارات التأجيل أو التجاهل تماماً."}, {"q": "قدمت المدرسة الثانوية اختبارا موحدا للطلاب وبعد تصحيحه لوحظ تفاوت تقدير معلمي الفصول لدرجات الطلاب مما يعني أن هذا الاختبار يفتقر إلى:", "options": {"أ": "الصدق", "ب": "الثبات", "ج": "الشمولية", "د": "الموضوعية"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د", "strategy": "استراتيجية الحل الخاطف: (مفاتيح صفات الاختبار)."}, {"q": "لكي يحافظ المعلم على مستوى مرتفع من الدافعية لدى الطلاب الذين يتعرضون لبعض خبرات الإخفاق، وبالإستناد إلى النظريات المعرفية في الدافعية يفترض أن يقوم بـ:", "options": {"أ": "عزو الفشل إلى الجهد المبذول", "ب": "تعزيز أي تقدم يحققه الطالب", "ج": "توفير بيئة صفية آمنة خالية من النقد", "د": "تشجيع الطالب على تكرار المحاولات"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ", "strategy": "استراتيجية الحل الخاطف: (الكلمة الدلالية للنظرية). كلمة (نظريات معرفية + إخفاق/نجاح) ترتبط مباشرة بمصطلح (العزو). بمجرد قراءة السؤال، ابحث عن كلمة \"عزو\" في الخيارات."}, {"q": "معلم بعدما انتهى عمله قام بمراجعة ما قدمه وتقويم العمليات التي قدمها والتفكر فيها. عملية التقويم قام بها المعلم تعد تقويم:", "options": {"أ": "ذاتي", "ب": "تشخيصي", "ج": "تكويني", "د": "ختامي"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ", "strategy": "استراتيجية الحل الخاطف: (استبعاد تقويم الطلاب). الخيارات (ب، ج، د) هي أنواع لتقويم \"تحصيل الطلاب\" (قبلي، أثناء، بعد). السناريو يتحدث عن المعلم يقوّم نفسه، فالخيار (ذاتي) هو الوحيد المنطقي."}, {"q": "التوجه الحديث في طرق التعليم والتعلم الذي يكون فيه تكييف المحتوى والطرق حتى تستجيب للفروق الفردية بين الطلاب هو:", "options": {"أ": "التعلم النشط", "ب": "التعليم البنائي", "ج": "التعليم المتمايز", "د": "التعليم الإلكتروني"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج", "strategy": "استراتيجية الحل الخاطف: (المعادلة التربوية الثابتة). كلمة (تكييف) + كلمة (فروق فردية) = (تعليم متمايز). هذه معادلة لا تتغير في أسئلة الرخصة."}, {"q": "عندما يجيب الطالب إجابات صحيحة عديدة دون تلقي أي تعزيز من قبل المعلم؛ فقد يؤدي ذلك إلى التراخي من المشاركة لاحقاً، و يسمى مبدأ الانطفاء في النظرية:", "options": {"أ": "الجشطلت", "ب": "النمو المعرفي", "ج": "التعلم الشرطي", "د": "التعلم الإجرائي"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د", "strategy": "استراتيجية الحل الخاطف: (التصنيف السريع للنظريات). الجشطلت والنمو المعرفي لا علاقة لها بالتعزيز والانطفاء (استبعاد فوري). يبقى الشرطي (بافلوف/مثير واستجابة لاإرادية) والإجرائي (سكينر/سلوك ومكافأة). بما أن السلوك هنا (المشاركة) إرادي ويحتاج لمكافأة، فهو إجرائي."}, {"q": "في الصف الثالث الابتدائي انتهوا من دراسة وحدة دراسية مرتبطة بالمجتمع، أي من أسئلة التعلم الآتية المتعلقة بالوحدة من شأنها أن تنمي مهارات التفكير الإبداعي:", "options": {"أ": "ماالشي المهم الذي تعلمته عن مجتمعك خلال دراستك لهذه الوحده", "ب": "ما الأشياء التي يمكنك القيام بها للحفاظ على مدينتك نظيفه", "ج": "ماذا تفعل الشرطة للحفاظ على سلامة وأمن الناس", "د": "لماذا يستخدم الناس المكتبه العامه في المدينه ؟"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب", "strategy": "استراتيجية الحل الخاطف: (البحث عن النهايات المفتوحة). السؤال الإبداعي هو دائمًا \"سؤال مفتوح\" يقبل عشرات الإجابات الصحيحة ويدفع الطالب لاقتراح \"حلول\". الخيار (ب) هو الوحيد الذي يطلب من الطالب تخيل أفعال وحلول من ابتكاره."}, {"q": "أعلن المعلم نايف عن دورة للمعلمين في استخدام الحاسوب في التدريس بالتنسيق مع إدارة المدرسة، ما التصرف الأنسب للمعلم عبد الله الذي لديه خبرة في استخدام الحاسوب في التدريس ؟", "options": {"أ": "حضور الدورة والمشاركة بفاعلية حسب خبراته", "ب": "الاعتذار عن عدم حضور الدورة بسبب عدم حاجته لها", "ج": "حضور الدورة مجاملة لزميله مع التزام الصمت وعدم المشاركة", "د": "الاعتذار عن الدورة بسبب قناعته بأنه أقدر من المعلم نايف في تقديمها"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) حضور الدورة والمشاركة بفاعلية حسب خبراته. ", "strategy": "استراتيجية الحل الخاطف: (الخيار الإيجابي الداعم). في أسئلة المواقف المهنية، اختر دائماً الخيار الذي يعكس التعاون والتطوير ونبذ الفوقية. الخيارات (ب، ج، د) تحمل طابعاً سلبياً أو متعالياً، لذا تُستبعد فوراً."}, {"q": "من سمات المتحدث الجيد أن:", "options": {"أ": "يتنبه إلى ردود أفعال الجمهور", "ب": "يكثر من الشواهد الخارجية", "ج": "يبتعد عن النقاش والحوار", "د": "يوصي ويشير بيده كثيرًا"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) يتنبه إلى ردود أفعال الجمهور. ", "strategy": "استراتيجية الحل الخاطف: (استبعاد المبالغات والسلبيات). الكلمات التي تدل على التطرف أو الانغلاق مثل (يكثر، يبتعد، يشير كثيراً) غالباً ما تكون إجابات خاطئة. الخيار (أ) هو الوحيد المتزن والمنطقي."}, {"q": "أراد معلم تصنيف المعلومات والبيانات لاستبانة طبقت على طلاب مدرسة عددهم ١٠٠٠ طالب، ومن ثم تحليلها والوصول إلى نتائج لتفسير الافتراضات التي وضعت. إن أفضل برنامج يتعامل به هو:", "options": {"أ": "Word", "ب": "Visio", "ج": "Excel", "د": "Access"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) Excel ", "strategy": "استراتيجية الحل الخاطف: (الربط التقني المباشر). * بيانات/تحليل/إحصاء = Excel"}, {"q": "قبل البدء بتنفيذ المشروعات البحثية، تزود المعلمة أمنه طالباتها بسلم تقدير يوضح مستويات الأداء المختلفة وما يقابلها من درجات (معايير التصحيح) ويتوقع لهذه الممارسة أن تؤدي إلى:", "options": {"أ": "ارتفاع نسبة جودة المشروعات ودرجة تقديمها بالمعايير الموضوعه", "ب": "زيادة مقدار الوقت اللازم لإنجاز مشروعات تستجيب للمعايير", "ج": "انخفاض مصداقية التصحيح بسبب المعرفة المسبقة بالمعايير", "د": "شعور الطالبات بالاحباط نتيجة ارتفاع مستوى معايير التصحيح"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) ارتفاع نسبة جودة المشروعات ودرجة تقديمها بالمعايير الموضوعه. ", "strategy": "استراتيجية الحل الخاطف: (النتيجة الإيجابية للإجراء الصحيح). إعطاء الطلاب معايير التقييم مسبقاً ممارسة تربوية صحيحة، والممارسة الصحيحة تؤدي حتماً لنتيجة (إيجابية). الخيار (أ) هو الوحيد الإيجابي، بينما البقية (إحباط، انخفاض مصداقية، ضياع وقت) نتائج سلبية."}, {"q": "عندما ينظم المعلم خبراته التعليمية بحيث لا تكون مكررة لما سبق تدريسه بل إرتقاء بمستواه من مرحلة لأخرى مفهوم لـ:", "options": {"أ": "التتابع", "ب": "التكامل", "ج": "التقويم", "د": "التوزان"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) التتابع. ", "strategy": "استراتيجية الحل الخاطف: (الكلمة المفتاحية المكانية/الزمانية). * ارتقاء من مرحلة لأخرى (بناء رأسي/زمني) = تتابع."}, {"q": "التعلم الذي يتيح استخدام الأجهزة الخلوية وملحقاتها في إطار بيئة تعليمية تعلمية تشاركية غير محكومة بزمان او مكان يطلق عليه:", "options": {"أ": "الحوسبة السحابية", "ب": "الرحلات المعرفية", "ج": "التعليم المنتقل", "د": "التعليم المتزامن"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) التعليم المنتقل (المتنقل). ", "strategy": "استراتيجية الحل الخاطف: (الترجمة الحرفية). \"أجهزة خلوية\" = Mobile = متنقل. اربط الجهاز باسم الاستراتيجية فوراً."}, {"q": "قدم المعلم لطلابه نشاطاً يشتمل على مجموعات مثلثات مختلفة الزوايا وطلب منهم قياس الزوايا ايجاد مجموعها وملاحظة النتائج، ومنه توصل الطلاب إلى حقيقة (مجموع زوايا المثلث 180 درجة)، عليه فإن طريقة التدريس المطبقة هي:", "options": {"أ": "الاستنباط", "ب": "الاستقراء", "ج": "العرض العملي", "د": "حل المشكلات"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الاستقراء. ", "strategy": "استراتيجية الحل الخاطف: (اتجاه السهم المعرفي)."}, {"q": "من طرق التدريس التي تهتم بكم الأفكار قبل نوعيتها:", "options": {"أ": "حل المشكلات", "ب": "العصف الذهني", "ج": "المشروعات", "د": "المحاضرة"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) العصف الذهني. ", "strategy": "التبرير: القاعدة الذهبية في استراتيجية العصف الذهني (Brainstorming) هي \"الكم يولد الكيف\"، حيث يتم تأجيل نقد الأفكار والتركيز التام على توليد أكبر عدد ممكن منها لفتح الآفاق الإبداعية."}, {"q": "معلم يخطط لدرس جديد والطلاب ليس لديهم معلومات سابقة عنه ماذا يستخدم مع الطلاب من أبعاد اوزيل", "options": {"أ": "المقارن", "ب": "الاستقبالي", "ج": "الكشفي", "د": "الشارح"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) الشارح. ", "strategy": "استراتيجية الحل الخاطف: (ثنائية أوزوبل)."}, {"q": "مجموعة القواعد والمعايير التي توجه الأفراد نحو منافع الحياة الحديثة والحماية من أخطارها تعرف بـ:", "options": {"أ": "الضبط الرقمي", "ب": "التوجيه الرقمي", "ج": "الرقابة الرقمية", "د": "المواطنة الرقمية"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) المواطنة الرقمية. ", "strategy": "استراتيجية الحل الخاطف: (صيد المفتاح الشمولي). عبارة \"قواعد ومعايير وحماية ومنافع\" تمثل مظلة شاملة، وهذا هو التعريف التربوي المعتمد الوحيد لمصطلح (المواطنة الرقمية). الخيارات الأخرى إما مجزأة أو غير مستخدمة كفلسفة تربوية."}, {"q": "أسلوب يستخدم للإخبار عن قصة خيالية أو واقعية وفقا لترتيب أحداثها. العبارة السابقة تصف نوعا من أنواع الكتابة هو:", "options": {"أ": "التوضيحية", "ب": "الإقناعية", "ج": "السردية", "د": "الوصفية"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) السردية. ", "strategy": "استراتيجية الحل (التقاط الكلمات المفتاحية): اربط دائماً بين كلمة (قصة / أحداث / تتابع زمني) ومصطلح (السرد). الكتابة الوصفية تركز على المكان أو الملامح، والإقناعية تركز على الحجج. بمجرد رؤية \"قصة\"، تتجه عينك للسردية فوراً."}, {"q": "يؤدي المعلم من خلال مدرسته أدوارة تساعد في تنمية المجتمع المحلي، أي مما يأتي ليس في هذا المجال ؟", "options": {"أ": "المساعدة في برامج محو الأمية", "ب": "نشر الثقافة العلمية", "ج": "تنمية الوعي البيئي", "د": "بناء المفاهيم العلمية"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: د) بناء المفاهيم العلمية. ", "strategy": "استراتيجية الحل (معيار التمييز المكاني): السؤال يسأل عما هو خارج المهام الصفية (المجتمع المحلي). الخيارات (أ، ب، ج) هي أدوار مجتمعية عامة ، بينما بناء المفاهيم العلمية هو دور منهجي صميم يحدث داخل الغرفة الصفية مع الطلاب."}, {"q": "أراد معلم إثارة تفكير الطلاب بحيث يتعرفون على المفهوم ثم ينتقلون بعد ذلك إلى الأمثلة، هذا الأسلوب التدريسي يسمى:", "options": {"أ": "الحوارية", "ب": "القياسية", "ج": "الاكتشاف", "د": "حل المشكلات"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) القياسية (أو الاستنباطية). ", "strategy": "استراتيجية الحل (اتجاه السهم المعرفي): * من (القاعدة/المفهوم العام) ← إلى (الأمثلة/التطبيق) = قياس (استنباط)."}, {"q": "إذا اراد معلم تقويم امتلاك طلابه لمهارات التلاوة والتجويد القرآن الكريم. فإن الأداة الأكثر دقة التي يمكن استخدامها هي:", "options": {"أ": "سلم التقدير", "ب": "الاختبار الكتابي لا يقيس المهارة", "ج": "السجل القصصي تحتاج وقت طويل", "د": "سجل وصف التعلم خاصة بالطالب"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) سلم التقدير. ", "strategy": "استراتيجية الحل (قاعدة تقويم الأداء المهاري): المهارات الأدائية الحركية واللفظية (مثل مهارات التلاوة، أو حتى أداء المهارات الحركية في التربية البدنية وعلوم الرياضة) لا يمكن قياسها باختبار ورقي. هي تتطلب ملاحظة وتقييم متدرج لجودة الأداء، وهذا ما يوفره (سلم التقدير - Rubric) بشكل دقيق وموضوعي."}, {"q": "...ومن الخصائص العامة للفروق الفردية المدى... وأكبر مدى في الفروق الفردية يظهر في الصفات:", "options": {"أ": "الجسمية", "ب": "الشخصية", "ج": "المعرفية", "د": "العقلية"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الشخصية. ", "strategy": "استراتيجية الحل (المنطق الاستبعادي): الصفات الجسمية والعقلية لها حدود بيولوجية وفسيولوجية متقاربة بين البشر العاديين. أما الصفات (الشخصية والوجدانية) كالدوافع والميول والانطواء والانبساط، فمدى التباين والاختلاف فيها بين الأفراد واسع جداً ولا حدود له."}, {"q": "أي من التطبيقات الآتية يمكن للمعلم استخدامه للتواصل الإيجابي المنتظم مع أولياء أمور الطلاب، وإطلاعهم على مدى تقدم أبنائهم...؟", "options": {"أ": "Google Classroom", "ب": "School Circle", "ج": "Class Dojo", "د": "Remind"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) Class Dojo. ", "strategy": "استراتيجية الحل (الربط التقني): برنامج (Class Dojo) هو الأداة العالمية الأشهر والمصممة خصيصاً لربط المعلم بأولياء الأمور وإعطائهم تقارير فورية عن سلوكيات ومشاركات أبنائهم."}, {"q": "أي العبارات الآتية يعطي مؤشرا على أن معلم الرياضيات يسهم في تنمية مهارات التفكير الإبداعي لدى طلابه ؟", "options": {"أ": "يشكل معظم الطلاب إتجاهات إيجابية نحو الرياضيات", "ب": "يحقق معظم الطلاب متطلبات النجاح في الرياضيات", "ج": "يفهم معظم الطلاب المسائل الرياضية ويحلونها", "د": "يقدم معظم الطلاب طرائق مختلفة لحل المسائل الرياضية"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) يقدم معظم الطلاب طرائق مختلفة لحل المسائل الرياضية. ", "strategy": "استراتيجية الحل (المرادف التربوي للإبداع): في القياس التربوي: (الإبداع = التفكير التباعدي = تعدد الحلول للمشكلة الواحدة). الخيارات الأولى تشير للفهم والتحصيل العادي ، بينما \"طرائق مختلفة\" هي الترجمة الحرفية للإبداع والمرونة."}, {"q": "لاحظت معلمة الصف الخامس أن إحدى الطالبات تتحاشى القراءة وإذا قرأت لا تقرأ بطلاقة، وتستخدم أصابعها لتتبع الكلمات كما تخلط بين الكلمات المتشابهة الحروف شخصت المعلمة حالة الطالبة بأنها :", "options": {"أ": "بطء التعلم", "ب": "عوق إدراكي", "ج": "تأخر دراسي", "د": "صعوبات تعلم"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) صعوبات تعلم. ", "strategy": "استراتيجية الحل (التفريق بين مصطلحات الضعف): * الخلط في الحروف وصعوبة القراءة (الديسلكسيا) أو الحساب، مع ذكاء طبيعي = صعوبات تعلم."}, {"q": "بوصفك خبيرا تربويا في بناء المناهج وطلب منك اختيار التنظيم الذي يهتم بحاجات الطلاب أكثر من ميولهم واهتماماتهم، ويسمح للمعلم بالاستعانة بأخرين لمساعدته... فأي تنظيمات المناهج الآتية يكون مناسبا أكثر من غيره؟", "options": {"أ": "المحوري", "ب": "المواد المنفصلة", "ج": "المواد المترابطة", "د": "المجالات العلمية"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) المحوري. ", "strategy": "استراتيجية الحل (صيد الكلمات المفتاحية للمنهج): المنهج \"المحوري\" يتميز بأنه يركز على (الأساسيات/الحاجات المشتركة) للمتعلمين، ويتطلب في تطبيقه كسر الحواجز وتخطيطاً تعاونياً واشتراك أكثر من معلم في تنفيذه (الاستعانة بآخرين)."}, {"q": "إذا اراد المعلم أن يبني هدفاً سلوكياً جيداً، فإن أهم الشروط التي يجب مراعاتها أن يتناول الهدف:", "options": {"أ": "ناتج التعلم", "ب": "موضوع التعلم", "ج": "عملية التعلم", "د": "نشاط التعلم"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) ناتج التعلم. ", "strategy": "استراتيجية الحل (قاعدة الهدف السلوكي): الهدف السلوكي يُصاغ ليصف (ما سيتمكن الطالب من أدائه في نهاية الحصة)، أي أنه يصف النتيجة والناتج النهائي (Outcome) وليس النشاط أو ما يفعله المعلم."}, {"q": "في الحصة السادسة وأذن أذان الظهر كيف يغرس المعلم قيم التدين للطلاب ؟", "options": {"أ": "يردد الاذان مع طلابه", "ب": "يذكر قصص قصيرة عن الأذان", "ج": "يوضح لهم واجب المسلم مع الأذان", "د": "يستمر في شرح الدرس"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) يردد الاذان مع طلابه.", "strategy": "استراتيجية الحل (قاعدة القدوة العملية): القيم تُغرس بـ \"النمذجة\" والممارسة العملية أكثر من التلقين النظري. بمجرد أن يُطلب منك إجراء لـ \"غرس قيمة\"، ابحث فوراً عن الخيار الذي يمثل (فعلاً تطبيقياً) يقوم به المعلم أمام طلابه ليكون قدوة لهم، واستبعد خيارات الوعظ المباشر."}, {"q": "اذا ابتسم المعلم فور أداء الطالب، فإن التعزيز ؟", "options": {"أ": "أولي", "ب": "ثانوي", "ج": "معنوي", "د": "مادي"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) معنوي.", "strategy": "استراتيجية الحل (التصنيف البصري المباشر): الابتسامة، والمديح اللفظي، والثناء هي تعزيزات (معنوية). المادي هو الأشياء الملموسة (جوائز، هدايا). والأولي يرتبط بالحاجات البيولوجية (كطعام). بمجرد رؤية كلمة \"ابتسم\"، تلتقط عينك خيار \"معنوي\" في ثانية واحدة دون تفكير."}, {"q": "أن يكتب التلميذ تقريراً يتضمن الافكار الرئيسية للدرس هذا الهدف في مستوى:", "options": {"أ": "التحليل", "ب": "التطبيق", "ج": "التركيب", "د": "التقويم"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) التركيب (ويسمى أيضاً الإبداع في التصنيف المعدل).", "strategy": "استراتيجية الحل (مفاتيح أفعال بلوم): أي فعل يطلب من الطالب (تأليف، كتابة مقال/تقرير، تصميم، بناء، إنتاج) يندرج فوراً تحت مستوى \"التركيب\". استبعد خيار التحليل (الذي يعني تفكيك الشيء لعناصره) والتطبيق (استخدام قانون أو قاعدة) بشكل قاطع."}, {"q": "تعد اختبارات نسبة الذكاء ، اختبارات:", "options": {"أ": "ذاتي المراجع", "ب": "معياري المرجع", "ج": "محكي المرجع", "د": "مبنية على المنهج"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) معياري المرجع.", "strategy": "استراتيجية الحل (الربط التلقائي): اختبارات الذكاء (IQ) واختبارات القدرات العامة تُصمم دائماً لـ (مقارنة أداء الفرد بأداء أقرانه)، وهذا هو التعريف الحرفي لـ (معياري المرجع). بينما اختبارات الكفايات والرخصة المهنية التي تتطلب اجتياز درجة معينة تعتبر (محكية المرجع)."}, {"q": "في حصة الرياضيات بالصف الثاني الإبتدائي أحضر المعلم عددا كبيرا من الأدوات ذات الأشكال الهندسية المختلفة ، وكلف الطلاب بتصنيفها إلى مجموعات وفقا العدد أضلاع الشكل ، الموقف السابق يساعد الطلاب على تعلم ... .؟", "options": {"أ": "المفاهيم", "ب": "الحقائق", "ج": "التعاميم", "د": "القاعدات"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) المفاهيم.", "strategy": "استراتيجية الحل (دلالة عملية التصنيف): عملية \"التصنيف\" بناءً على خصائص وسمات مشتركة (مثل عدد الأضلاع) هي المهارة العقلية الأساسية لتكوين (المفاهيم). الحقيقة هي معلومة مفردة صلبة، والتعميم هو ربط بين مفهومين. بمجرد رؤية كلمة \"تصنيف\" اختر \"المفاهيم\"."}, {"q": "لاحظ المعلم محمود ان الطالب عبد الرحمن من الصف الأول الإبتدائي يأتي كل فترة وعلى أجسامه آثار كدمات ، وعند سؤاله يجيب الطالب مترددة : وقعتيا أستاذ !! الإجراء المناسب الذي يجب على المعلم محمود القيام به هو:", "options": {"أ": "تجاهل ذلك لأنه حدث خارج الفصل", "ب": "الإتصال فورا بوالد الطفل للاستفسار", "ج": "إبلاغ إدارة المدرسة والمرشد الطلابي", "د": "التحقيق مع الطالب ليتعرف على سبب ذلك"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) إبلاغ إدارة المدرسة والمرشد الطلابي.", "strategy": "استراتيجية الحل (التسلسل الإداري السليم): في حالات الاشتباه بالإيذاء الجسدي أو المشاكل الأسرية، المعلم ليس محققاً ولا يملك صلاحية التواصل المباشر في قضايا حساسة لتجنب تفاقم المشكلة. الإجراء التربوي والقانوني الوحيد والسليم هو الرفع للجهات المختصة داخل المدرسة (المرشد والإدارة)."}, {"q": "أي من طرق التعليم الأتية توفر فرصة للطلاب للتعلم حسب سرعته وقدرته الخاصة ؟", "options": {"أ": "المبرمج", "ب": "التعاوني", "ج": "العصف الذهني", "د": "الحوار والمناقشة"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) المبرمج.", "strategy": "استراتيجية الحل (الترادف التربوي الحرفي): جملة \"يتعلم حسب سرعته وقدرته الخاصة\" هي الكلمة المفتاحية والتعريف المعتمد لـ (التعليم المبرمج) الذي ابتكره عالم النفس \"سكينر\". لا تناقش الخيارات الأخرى عند رؤية هذا المفتاح الدلالي."}, {"q": "سبب تدني مستوى طلاب صعوبات التعلم هو", "options": {"أ": "انخفاض معامل الذكاء", "ب": "اضطراب في العمليات الذهنيه", "ج": "عدم وجود دافعيه نحو التعلم", "د": "عدم القدره على المشاركه"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) اضطراب في العمليات الذهنيه.", "strategy": "استراتيجية الحل (الاستبعاد القاطع للمفاهيم الخاطئة): طلاب \"صعوبات التعلم\" ذكاؤهم (طبيعي أو أعلى من الطبيعي)، لذا نستبعد خيار انخفاض الذكاء فوراً. مشكلتهم ليست نابعة من قلة الدافعية أو الكسل، بل هي مشكلة نمائية أو عصبية تؤثر بشكل مباشر على العمليات الذهنية الأساسية (كالانتباه، الإدراك، والذاكرة)."}, {"q": "يقدم فيديو ومعلومات للدرس يشاهدها الطالب في منزله ثم يستثمر وقت الحصة في الاستنتاجات والتعزيز والتفاعل . ما هذا يستخدم المعلم ؟", "options": {"أ": "الفيديو التفاعلي", "ب": "الصف المقلوب", "ج": "التعليم المدمج", "د": "التعليم المبرمج"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الصف المقلوب.", "strategy": "استراتيجية الحل (تتبع مكان حدوث التعلم): المعادلة هنا ثابتة: (الطالب يشاهد الشرح في المنزل + يطبق ويحل الواجب داخل الحصة) = (الصف المقلوب - Flipped Classroom). هذا هو مفتاح الحل المباشر، لا تضيع وقتك في قراءة باقي المشتتات التكنولوجية."}, {"q": "أراء طلابك والتغذية الراجعة من زملائك المعلمين كلاهما من وسائل معرفة وتحديد:", "options": {"أ": "الاهداف التربوية", "ب": "العلاقات الايجابية", "ج": "الصلاحيات التربوية", "د": "الاحتياجات التدريبية"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) الاحتياجات التدريبية.", "strategy": "استراتيجية الحل (المنطق المهني السليم): عندما يقوم المعلم باستطلاع آراء طلابه ويطلب تغذية راجعة من زملائه عن أدائه، فهو يبحث فعلياً عن رصد الفجوات في أدائه، أي نقاط ضعفه وقوته بهدف تطوير نفسه مهنياً. والتطوير المهني الفعال يُبنى في خطوته الأولى على (تحديد الاحتياجات التدريبية)."}, {"q": "يستخدم معلم اللغة العربية طريقة المناظرة في أحد القضايا المجتمعية حيث يقسم الطلاب إلى مجموعتين مؤيدة ومعارضة مع وجود محكمين، يهدف المعلم من ذلك إلى تنمية:", "options": {"أ": "اتخاذ القرار،", "ب": "التفكير الناقد،", "ج": "التفكير الإبداعي،", "د": "حل المشكلات)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التفكير الناقد.", "strategy": "استراتيجية الحل الخاطف (الربط الشرطي للمصطلحات): اربط دائماً بين استراتيجية \"المناظرة\" ومصطلح \"التفكير الناقد\". المناظرة تتطلب نقد الحجج، وتفنيد الآراء، وإصدار الأحكام. بمجرد أن تقرأ كلمات مثل (مؤيدة، معارضة، محكمين)، استبعد فوراً \"حل المشكلات\" لأنه يبحث عن خطوات علمية، و\"الإبداعي\" لأنه يبحث عن الخي"}, {"q": "إذا استشارك مدير المدرسة في كيفية تشكيل مجتمعات التعلم في المدرسة، تنصحه بتنظيمهم حسب:", "options": {"أ": "سنوات خبرتهم،", "ب": "", "ج": "أعمارهم،", "د": "متوسط أعداد الطلا"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الصفوف التي يدرسونها.", "strategy": "استراتيجية الحل الخاطف (قاعدة توحيد الهموم): لكي تنجح \"مجتمعات التعلم المهنية (PLCs)\"، يجب أن يمتلك أعضاؤها نفس الأهداف ويواجهون نفس التحديات. من الذي يواجه نفس التحديات يومياً؟ (معلمو نفس الصف أو نفس التخصص). لذلك، تجاهل خيارات العمر أو الخبرة لأنها لا تخلق وحدة في المنهج المستهدف، واختر فوراً (الص"}, {"q": "إن المعلم الناجح يكون حريص في بداية درسه على:", "options": {"أ": "تسهيل الدرس بالخرائط،", "ب": "", "ج": "استخدام وسائل تعليمية،", "د": "معرفة خصائص الطلا"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التحقق من توفر متطلبات التعلم السابقة.", "strategy": "استراتيجية الحل الخاطف (المفتاح الزمني \"بداية الدرس\"): القاعدة الذهبية في التدريس البنائي تقول: لا يمكنك بناء معرفة جديدة دون التأكد من الأساس القديم. بمجرد أن ترى كلمة (بداية الدرس)، يجب أن تبحث عينك فوراً عن خيار يحتوي على (التعلم السابق) أو (المتطلبات القبلية). الوسائل والخرائط تأتي لاحقاً في مرح"}, {"q": "يمكن للمعلم متابعة تقدم طلابه... من خلال تصميم نماذج توضيحية تساعدة بسهوله في إعطاء تصور شامل عن إنجازاتهم، وذلك باستخدام:", "options": {"أ": "التحاليل الاحصائية،", "ب": "السجلات القصصية،", "ج": "الرسوم البيانية،", "د": "تقرير الحالة)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) الرسوم البيانية.", "strategy": "استراتيجية الحل الخاطف (التقاط الوصف البصري): السؤال يحتوي على مفتاحين: (نماذج توضيحية) + (تصور شامل وسهل). الأرقام والتحليلات الإحصائية معقدة وتحتاج وقتاً للقراءة، والسجلات القصصية سردية وطويلة. الأداة التقويمية الوحيدة التي \"توضح\" وتُعطي \"تصوراً سهلاً وسريعاً\" بمجرد النظر إليها هي (الرسوم البيانية"}, {"q": "لدى بياجيه عملية تغيير الخبرات الخارجية بالاعتماد على البنى المعرفية الموجودة لدى الفرد لكي تنسجم مع البناء الداخلي له:", "options": {"أ": "المواءمة،", "ب": "التكيف،", "ج": "التمثل،", "د": "التوازن)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) التمثل.", "strategy": "استراتيجية الحل الخاطف (معادلة الاتجاه الثابتة): لا تضيع وقتك في قراءة التعريفات المعقدة لبياجيه، احفظ هذه المعادلة العكسية فقط للإجابة في ثانية واحدة:"}, {"q": "العمليات التي تهدف الى تغيير مهارات ومواقف سلوك المعلمين لتكون أكثر كفاءة وفعالية بما يتوافق مع حاجات المدرسة تسمى:", "options": {"أ": "الشراكة المجتمعية،", "ب": "التنمية المهنية للمعلمين،", "ج": "القيادة القائمة على التعلم،", "د": "التعليم القائم على المعلم)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التنمية المهنية للمعلمين.", "strategy": "استراتيجية الحل الخاطف (التطابق اللفظي المباشر): السؤال يتحدث بشكل صريح عن \"تغيير مهارات وسلوك المعلمين لرفع كفاءتهم\". هذا هو التعريف القياسي والأكاديمي لمصطلح (التنمية المهنية). الخيارات الأخرى تشتت انتباهك نحو الإدارة والقيادة والمجتمع؛ استبعدها فوراً واختر المفهوم المخصص لتطوير المعلم."}, {"q": "الإجراء الذي يساعد الطلاب على معالجة المعلومات ذهنيًا بعمق قبل الإجابة عن السؤال الذي يطرحه المعلم؟", "options": {"أ": "صمت المعلم بعد طرح السؤال،", "ب": "", "ج": "وضوح التعليمات،", "د": "رفع دافعية الطلا"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) صمت المعلم بعد طرح السؤال.", "strategy": "استراتيجية الحل الخاطف (الربط بين العمق والوقت): الكلمة المفتاحية في السؤال هي (بعمق). المعالجة العميقة للمعلومات في الدماغ لا تتم بالصوت المرتفع ولا بتكرار التعليمات، بل تتطلب \"وقتاً للتفكير\". الممارسة التربوية التي تمنح هذا الوقت تُعرف بـ (Wait Time) أو (صمت المعلم/زمن الانتظار). اربط دائماً بين م"}, {"q": "الإجراء التقويمي المناسب لوصف سلوك الطالب في بيئات التعلم هو:", "options": {"أ": "الملاحظة الصفية،", "ب": "المقابلة الشخصية،", "ج": "الاختبار الموضوعي،", "د": "تحليل السمات)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) الملاحظة الصفية.", "strategy": "استراتيجية الحل الخاطف (قاعدة قياس السلوك الفعلي): السلوكيات الواقعية والعفوية للطلاب داخل الفصل يستحيل قياسها بالورقة والقلم (الاختبارات)، ولا بالحديث (المقابلة) لأن الطالب قد يزيف إجابته لتبدو مثالية. الأداة التقويمية الوحيدة الصادقة لقياس \"سلوك يحدث على أرض الواقع\" هي (الملاحظة المباشرة)."}, {"q": "من صفات البيئة الصفية الداعمة للتعلم الاجتماعي الانفعالي:", "options": {"أ": "تحدي القدرات،", "ب": "", "ج": "المساواة بين الطلاب،", "د": "التنافسية بين الطلا"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) العمل بروح الفريق.", "strategy": "استراتيجية الحل الخاطف (استبعاد المتناقضات): التعلم (الاجتماعي الانفعالي SEL) يهدف إلى بناء التعاطف، التواصل، وتقبل الآخر. الخيار (التنافسية) يتناقض ويهدم هذا المفهوم، و(تحدي القدرات) يركز على الجانب المعرفي البحت. الخيار الوحيد الذي يترجم كلمة \"الاجتماعية\" عملياً ويدعم العلاقات هو (العمل بروح الفري"}, {"q": "سامي طالب بالصف الاول الابتدائي اصبح قادر على الادراك ان العملية التعليمية (٤+٢=٦) هي نفسها (٦-٢=٤) ، في اي مرحلة من مراحل النمو عند بياجيه يكون سامي ؟", "options": {"أ": "الحركي،", "ب": "العمليات المادية،", "ج": "ما قبل العمليات،", "د": "العمليات المجردة)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) العمليات المادية (المحسوسة).", "strategy": "استراتيجية الحل الخاطف (مفتاح الفئة العمرية + المقلوبية): لديك طريقان سريعان جداً للحل هنا:"}, {"q": "معلم يطبق مهارة عملية أمام الطلاب خطوة بخطوة، ثم يطلب منهم تقليده لتعلم هذه المهارة. هذا التطبيق يعتمد في الأساس على نظرية:", "options": {"أ": "المحاولة والخطأ،", "ب": "التعلم الاجتماعي،", "ج": "الإشراط الإجرائي،", "د": "الاستبصار)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التعلم الاجتماعي.", "strategy": "استراتيجية الحل الخاطف (مفتاح التقليد): اربط دائماً بين مفردات (تقليد، قدوة، محاكاة، ملاحظة المعلم) ونظرية \"التعلم الاجتماعي\" للعالم باندورا (والتي تسمى أيضاً النمذجة). بمجرد رؤية كلمة \"تقليده\"، استبعد البقية فوراً."}, {"q": "التقويم الذي يجريه المعلم في نهاية الفصل الدراسي لمعرفة مدى تحقق الأهداف التعليمية الشاملة وإصدار قرار بنجاح الطالب أو رسوبه هو التقويم:", "options": {"أ": "المبدئي،", "ب": "التكويني،", "ج": "الختامي،", "د": "التشخيصي)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) الختامي.", "strategy": "استراتيجية الحل الخاطف (صيد الكلمة الزمنية): * (بداية / قبل) = تشخيصي أو مبدئي."}, {"q": "إذا نشب شجار واشتباك بالأيدي بين طالبين داخل الفصل أثناء شرحك للدرس، فإن أول إجراء تربوي وإداري تقوم به هو:", "options": {"أ": "إرسالهما للمدير فوراً،", "ب": "إيقاف المشكلة والفصل بينهما فوراً،", "ج": "استدعاء ولي الأمر،", "د": "خصم درجات السلوك)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) إيقاف المشكلة والفصل بينهما فوراً.", "strategy": "استراتيجية الحل الخاطف (قاعدة درء الخطر): في المشكلات التي تشمل (أذى جسدي أو خطر مباشر)، الإجراء الأول دائماً هو \"التدخل الفوري للإيقاف وحماية الطلاب\". الخطوات الإدارية الأخرى (الإدارة، الخصم، الاستدعاء) تأتي لاحقاً. اختر دائماً خيار \"الإيقاف الفوري\"."}, {"q": "استراتيجية تدريسية تعتمد على تقمص الطلاب لشخصيات تاريخية أو مهنية لتمثيل موقف معين بهدف فهم الدوافع واكتساب المهارات:", "options": {"أ": "العصف الذهني،", "ب": "لعب الأدوار،", "ج": "التعلم التعاوني،", "د": "حل المشكلات)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) لعب الأدوار.", "strategy": "استراتيجية الحل الخاطف (المطابقة اللفظية): كلمة (تقمص) أو (شخصيات) أو (تمثيل موقف) هي الترجمة الحرفية لاستراتيجية (لعب الأدوار - Role Play). لا تضيع وقتك في قراءة بقية الخيارات عند رؤية هذه الكلمات."}, {"q": "تقديم المعلم لأنشطة تعليمية ومحتوى متنوع يتناسب مع مستويات الطلاب، قدراتهم، استعدادهم، وميولهم داخل الصف الواحد يسمى:", "options": {"أ": "التعلم النشط،", "ب": "التعليم المتمايز،", "ج": "", "د": "التعليم المبرم"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التعليم المتمايز.", "strategy": "استراتيجية الحل الخاطف (معادلة التنوع): احفظ هذه المعادلة: (تنوع المحتوى والأنشطة + تلبية قدرات وميول مختلفة في نفس الفصل) = (تعليم متمايز). هذا هو التعريف القياسي الوحيد للمصطلح في أدبيات التربية."}, {"q": "\"أن يقرأ الطالب النص قراءة جهرية خالية من الأخطاء النحوية\" يصنف هذا الهدف ضمن المجال:", "options": {"أ": "المعرفي،", "ب": "الوجداني،", "ج": "المهاري،", "د": "الاجتماعي)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) المهاري (أو النفس حركي).", "strategy": "استراتيجية الحل الخاطف (مفتاح الأداء): * العقل والمعلومات = معرفي."}, {"q": "بحث يجريه المعلم بنفسه داخل صفه الدراسي بهدف حل مشكلة تربوية تواجهه في التدريس وتحسين ممارساته العملية بشكل مباشر:", "options": {"أ": "البحث الأساسي،", "ب": "البحث الإجرائي،", "ج": "البحث الوصفي،", "د": "البحث التاريخي)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) البحث الإجرائي.", "strategy": "استراتيجية الحل الخاطف (ارتباط المعلم بالبحث): أي بحث يقوم به \"المعلم أو الممارس\" داخل \"بيئة عمله (الفصل)\" لحل مشكلة \"فورية/مباشرة\" يسمى حصراً (البحث الإجرائي - Action Research). البحوث الأساسية والوصفية يقوم بها الأكاديميون والعلماء."}, {"q": "يرى العالم \"فيجوتسكي\" أن التعلم والنمو المعرفي لدى الطفل يحدث بشكل أساسي نتيجة:", "options": {"أ": "النضج البيولوجي،", "ب": "التفاعل الاجتماعي،", "ج": "التعزيز والعقاب،", "د": "الدوافع الداخلية)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التفاعل الاجتماعي.", "strategy": "استراتيجية الحل الخاطف (بصمة العالِم): كل عالم له كلمة مفتاحية لا تفارقه:"}, {"q": "استخدام برامج \"المحاكاة\" (Simulations) الحاسوبية في التعليم يحقق فائدة عظمى تتمثل بشكل أساسي في:", "options": {"أ": "توفير وقت المعلم في الشرح،", "ب": "إجراء التجارب الخطرة أو المكلفة بأمان،", "ج": "تقييم تحصيل الطلاب بدقة،", "د": "حفظ السجلات الإدارية)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) إجراء التجارب الخطرة أو المكلفة بأمان.", "strategy": "استراتيجية الحل الخاطف (الغاية من التقنية): الميزة التنافسية الكبرى لبرامج (المحاكاة) - مثل الطيران الافتراضي أو التفاعلات الكيميائية المعقدة - هي توفير بيئة \"آمنة\" وبديلة للأشياء التي يصعب أو \"يخطر\" تطبيقها في الواقع."}, {"q": "إذا قام المعلم بإعادة تطبيق نفس الاختبار على نفس المجموعة من الطلاب بعد أسبوعين، وأعطى الاختبار نفس النتائج والدرجات تقريباً، فهذا يعني أن الاختبار يتصف بـ:", "options": {"أ": "الصدق،", "ب": "الموضوعية،", "ج": "الثبات،", "د": "الشمولية)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) الثبات.", "strategy": "استراتيجية الحل الخاطف (مفاتيح خصائص الاختبار):"}, {"q": "من صور المواطنة الرقمية، كأحد معايير تكنولوجيا التعليم الخاصة بالطالب:", "options": {"أ": "الممارسة الآمنة والقانونية للمعلومات،", "ب": "", "ج": "معالجة البيانات،", "د": "التشارك مع الأقران)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) الممارسة الآمنة والقانونية للمعلومات.", "strategy": "استراتيجية الحل الخاطف (مفتاح الأمن والأخلاق): مصطلح \"المواطنة الرقمية\" لا يعني مجرد القدرة على استخدام التقنية (مثل معالجة البيانات)، بل يركز دائماً على (الأخلاقيات، القوانين، والحماية الأمنية). بمجرد رؤية كلمة \"مواطنة\"، ابحث فوراً عن كلمات مثل (آمنة، قانونية، حقوق، أخلاق)."}, {"q": "ألغى المعلم واجباً إضافياً عن الطلاب بعد ارتفاع درجاتهم في الاختبار، هذا الإجراء يُسمى:", "options": {"أ": "تعزيز إيجابي،", "ب": "تعزيز سلبي،", "ج": "عقاب إيجابي،", "د": "عقاب سلبي)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) تعزيز سلبي.", "strategy": "استراتيجية الحل الخاطف (قاعدة الإضافة والإزالة):"}, {"q": "في بداية الحصة يراجع المعلم مع طلابه لاستذكار المعلومات السابقة، ثم يبني عليها الدرس الجديد. هذا الإجراء يستند إلى النظرية:", "options": {"أ": "السلوكية،", "ب": "البنائية،", "ج": "الاجتماعية،", "د": "الجشطلت)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) البنائية.", "strategy": "استراتيجية الحل الخاطف (مفتاح المعرفة السابقة): القاعدة الأساسية للنظرية \"البنائية\" هي: (لا يحدث تعلم جديد إلا بربطه بالمعرفة السابقة). بمجرد أن تقرأ عبارة (استذكار السابق / الربط بالخبرات السابقة / البناء عليها)، اختر \"البنائية\" دون تردد."}, {"q": "يرسل المعلم للطلاب مقطع فيديو للدرس مسبقاً لمشاهدته في المنزل، ويستثمر وقت الحصة في المناقشة وحل التطبيقات. هذا النوع من التعليم يسمى:", "options": {"أ": "التعلم المدمج،", "ب": "التعلم المبرمج،", "ج": "الصف المقلوب،", "د": ""}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) الصف المقلوب.", "strategy": "استراتيجية الحل الخاطف (عكس الأدوار المكانية): المعتاد أن (الشرح في المدرسة + الواجب في البيت). عندما تنعكس الآية لتصبح (الشرح في البيت عبر فيديو + الواجب والنقاش في المدرسة)، فهذا هو التعريف الحرفي لـ (الصف المقلوب - Flipped Classroom)."}, {"q": "إذا قورن أداء الطالب في الاختبار بمعايير أداء محددة أو كفايات مطلوبة مسبقاً للنجاح، يُسمى هذا الاختبار:", "options": {"أ": "محكي المرجع،", "ب": "معياري المرجع،", "ج": "تشخيصي،", "د": "ذاتي)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) محكي المرجع.", "strategy": "استراتيجية الحل الخاطف (ثنائية المحك والمعيار):"}, {"q": "يعطي المعلم طلابه مفاهيم محددة وروابط لمواقع موثوقة، ويطلب منهم القيام بالبحث عنها في الشبكة العنكبوتية وتلخيصها. هذه الاستراتيجية تسمى:", "options": {"أ": "العصف الذهني،", "ب": "الرحلات المعرفية،", "ج": "التعلم المدمج،", "د": "المحاكاة)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الرحلات المعرفية (WebQuests).", "strategy": "استراتيجية الحل الخاطف (الربط التقني): (بحث موجه في الإنترنت + روابط يحددها المعلم) هي الكلمات الدلالية الثابتة لاستراتيجية (الرحلات المعرفية عبر الويب). استبعد بقية الخيارات لأنها لا ترتبط بالضرورة بالبحث الموجه عبر الإنترنت."}, {"q": "إذا استخدمت طريقة تدريس تعتمد على المشاريع أو العمل التعاوني الجماعي، فإن أفضل أداة لتقويم أداء الطلاب هي:", "options": {"أ": "الاختبار الشفوي،", "ب": "الاختبار المقالي،", "ج": "سلالم التقدير،", "د": "الاستبيان)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) سلالم التقدير.", "strategy": "استراتيجية الحل الخاطف (أداة الأداء المفتوح): المهام المركبة التي لا تحتوي على إجابة واحدة صحيحة (مثل المشاريع، الأبحاث، العمل الجماعي، المهارات الحركية) يستحيل تقييمها باختبار ورقي. هي تتطلب تقييماً متدرجاً للمهارات، والأداة الوحيدة لذلك هي (سلالم التقدير - Rubrics)."}, {"q": "عندما يراجع المعلم ممارساته التدريسية ويحدد نقاط القوة والضعف فيها بعد انتهاء الدرس بغرض التطوير، فإن هذا يسمى:", "options": {"أ": "تقويم الأقران،", "ب": "التأمل الذاتي،", "ج": "التقويم التكويني،", "د": "البحث الإجرائي)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التأمل الذاتي.", "strategy": "استراتيجية الحل الخاطف (تحديد الفاعل): من الذي يقوم بالتقويم هنا؟ المعلم يراجع (نفسه) وممارساته (الخاصة). الترجمة المباشرة لذلك هي (التأمل الذاتي / التدريس التأملي). لو كان يبحث عن مشكلة علمية بجمع بيانات لكان (بحثاً إجرائياً)، لكن مجرد المراجعة لتحديد القوة والضعف هو تأمل."}, {"q": "مهارة تصنيف الأشياء واستخدام المحسوسات في التعلم تتناسب بشكل مثالي مع الطلاب في مرحلة:", "options": {"أ": "العمليات المجردة،", "ب": "ما قبل العمليات،", "ج": "العمليات المادية،", "د": "الحس حركية)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) العمليات المادية (المحسوسة).", "strategy": "استراتيجية الحل الخاطف (ارتباط المهارة بالمرحلة): كلمة (المحسوسات) في السؤال تدلك مباشرة على مرحلة (العمليات المادية/المحسوسة). كما أن مهارة (التصنيف والترتيب) تتشكل بوضوح في هذه المرحلة (من 7 إلى 11 سنة)، بينما المجردة للخيالات والمفاهيم المعقدة."}, {"q": "تقديم المادة العلمية على صورة أسئلة ومواقف تعليمية تثير في المتعلم مهارات البحث، التجريب، واستنتاج الحلول:", "options": {"أ": "التعاوني،", "ب": "النشط،", "ج": "الاستقصائي،", "د": "الإلقائي)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) الاستقصائي.", "strategy": "استراتيجية الحل الخاطف (مفاتيح دور الطالب): الكلمات الثلاث (أسئلة غامضة + بحث/تجريب + وصول للحل بنفسه) هي الأركان الثلاثة لاستراتيجية (الاستقصاء - Inquiry). التعاوني يركز على المجموعات، والإلقائي يركز على المعلم."}, {"q": "أوجد الانحراف المعياري إذا علمت بأن التباين ٨١؟", "options": {"أ": "٣،", "ب": "٩،", "ج": "١٦،", "د": "٨١)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) ٩.", "strategy": "استراتيجية الحل الخاطف (قاعدة الجذر والتربيع): في الإحصاء التربوي هناك علاقة ثابتة لا تتغير:"}, {"q": "مصمم يستغرق نصف ساعة لعمل تصميم مشروع ما. إذا كان عندك مصممين اثنين ولديك ستة مشاريع، كم يحتاجون من الوقت لتصميم المشاريع؟", "options": {"أ": "ساعتين،", "ب": "ساعة ونصف،", "ج": "ساعتين ونصف،", "د": "ثلاث ساعات)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) ساعة ونصف.", "strategy": "استراتيجية الحل الخاطف (التقسيم المباشر للمهام): 1. اضرب إجمالي المشاريع في وقت المشروع الواحد: (6 مشاريع × 30 دقيقة = 180 دقيقة)."}, {"q": "الكلمة الصحيحة إملائياً فيما يأتي:", "options": {"أ": "مكافاة،", "ب": "مكافاءة،", "ج": "مكافأة،", "د": "مكافأه)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) مكافأة.", "strategy": "استراتيجية الحل الخاطف (قاعدة أقوى الحركات): الهمزة المتوسطة تُكتب بناءً على حركتها وحركة الحرف الذي قبلها. في كلمة (مُـ كـ ا فَـ أَ ة)، الفاء مفتوحة، والهمزة مفتوحة. الفتحة يناسبها حرف (الألف). إذن تُكتب الهمزة على الألف مباشرة (مكافأة)."}, {"q": "معلم جمع لطلابه أحاديث عن حق الجار، وقال لهم استخرجوا قاعدة مشتركة منها. طريقة التدريس هنا:", "options": {"أ": "القياس،", "ب": "الاستقراء،", "ج": "الاكتشاف،", "د": "التعلم الموجه)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الاستقراء.", "strategy": "استراتيجية الحل الخاطف (اتجاه سهم المعرفة): * من (أمثلة متعددة/أحاديث) ← إلى (قاعدة واحدة) = استقراء."}, {"q": "شعور الطالب بالقلق من أداء اختبار قياس، من منظور النظرية السلوكية يمثل هذا الشعور استجابة:", "options": {"أ": "فطرية،", "ب": "طبيعية،", "ج": "شرطية،", "د": "تلقائية)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) شرطية.", "strategy": "استراتيجية الحل الخاطف (التفريق بين الفطري والمكتسب): الخوف من الأصوات العالية أو السقوط هو خوف (فطري/طبيعي) يولد مع الإنسان. لكن الورقة والقلم والاختبار ليست أشياء مخيفة بطبيعتها؛ القلق منها هو سلوك \"مكتسب\" نتيجة ارتباط الاختبار بنتائج ومخاوف مجتمعية، أي أنه (ارتباط شرطي)."}, {"q": "لاحظ المعلم ظهور علامات ضعف الانتباه والعزوف عن المشاركة لدى بعض طلابه، ما الطريقة المناسبة للتعامل مع المشكلة؟", "options": {"أ": "التنقل بين الطلاب واستخدام الإيماءات،", "ب": "إنهاء الدرس فوراً،", "ج": "تغيير أماكن الطلاب المعنيين،", "د": "التحول للتدريس المتمركز حول المعلم)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) التنقل بين الطلاب واستخدام الإيماءات.", "strategy": "استراتيجية الحل الخاطف (التدرج في التدخل): في الإدارة الصفية، عند حدوث مشكلة بسيطة (مثل سرحان أو ضعف انتباه)، يجب على المعلم استخدام (أقل التدخلات إزعاجاً لكي لا يقطع سير الدرس). \"الإشارات غير اللفظية\" مثل الاقتراب الجسدي أو الإيماءات هي الخطوة الأولى والأساسية لتنبيه الطالب بصمت."}, {"q": "يلاحظ على الطفل في مرحلة العمليات المادية مجموعة من المظاهر، أهمها:", "options": {"أ": "القدرة على التصنيف والترتيب،", "ب": "النمو الحسي الحركي،", "ج": "التفكير التشكيلي،", "د": ""}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) القدرة على التصنيف والترتيب.", "strategy": "استراتيجية الحل الخاطف (الربط بين العمل اليدوي والمهارة): مرحلة العمليات المادية (من 7 إلى 11 سنة) تعتمد على تفاعل الطفل مع الأشياء الملموسة. أفضل مهارة عقلية تتطور من خلال لمس الأشياء وتحريكها هي (فرزها، تصنيفها، وترتيبها). استبعد \"المجرد\" لأنه للمراهقين، و\"الحسي حركي\" لأنه للرضع."}, {"q": "يتابع معلم مشاريع الطلاب، حيث يناقش أولاً أهداف المشروع، ثم يطور الطلاب خطة العمل والأنشطة، ويراجعونها مع المعلم. أي الأهداف يتحقق بفاعلية هنا؟", "options": {"أ": "استجابة التدريس لاهتمامات الطلاب،", "ب": "زيادة ملاءمة المحتوى،", "ج": "دعم الطلاب في تحمل مسؤولية تعلمهم)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) دعم الطلاب في تحمل مسؤولية تعلمهم.", "strategy": "استراتيجية الحل الخاطف (مؤشر الاستقلالية): عندما يتنازل المعلم عن دوره كـ \"ملقّن\" ويصبح الموجه، ويقوم الطلاب بـ (تخطيط، تنفيذ، ومراجعة) عملهم بأنفسهم، فإن الهدف التربوي الأعظم الذي يتحقق هو \"نقل المسؤولية من المعلم إلى الطالب\" (التعلم المستقل)."}, {"q": "أحد أساليب تنمية أداء المعلمين يساعد بصورة كبيرة على التكيف مع الممارسات التعليمية المختلفة ومشاركة الخبرات، هو:", "options": {"أ": "اللقاءات مع أولياء الأمور،", "ب": "المؤتمرات،", "ج": "التنافس بين المعلمين،", "د": "مجموعات التعلم المهنية)"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) مجموعات التعلم المهنية (PLCs).", "strategy": "استراتيجية الحل الخاطف (مفتاح التشارك الصفي): تبادل الخبرات، التكيف مع طرق التدريس الجديدة، وحل المشكلات المشتركة بين المعلمين داخل المدرسة الواحدة لا يتم بالمؤتمرات ولا بالتنافس، بل بالاجتماع المنظم المستمر، وهذا هو التعريف المعتمد لـ (مجتمعات التعلم المهنية)."}, {"q": "في دراسة لتحليل أسئلة الاختبارات، وُجد أن الأفعال (يحكم، ينقد، يبرر) كانت الأكثر استخداماً. هذه الأفعال تقيس مستوى:", "options": {"أ": "الفهم،", "ب": "التطبيق،", "ج": "التحليل،", "د": "التقويم)"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) التقويم.", "strategy": "استراتيجية الحل الخاطف (أفعال إصدار الأحكام): كل مستوى في هرم بلوم له مفاتيح دلالية ثابتة:"}, {"q": "توضع الفاصلة المنقوطة ( ؛ ) في الكتابة العربية:", "options": {"أ": "بين الجمل المعطوفة،", "ب": "لبيان أن ما بعدها سبب لما قبلها،", "ج": "في نهاية السؤال،", "د": "بعد القول)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) لبيان أن ما بعدها سبب لما قبلها.", "strategy": "استراتيجية الحل الخاطف (مفتاح السببية): الفاصلة العادية ( ، ) للعطف والتعداد، أما الفاصلة المنقوطة ( ؛ ) فوظيفتها الوحيدة والأساسية في اللغة هي (التعليل والسببية). بمجرد رؤيتها، ابحث عن خيار يحتوي على كلمة \"سبب\" أو \"لأن\"."}, {"q": "أي الكلمات الآتية كُتبت همزتها بشكل صحيح؟", "options": {"أ": "إستخراج،", "ب": "إنتصار،", "ج": "إستعمال،", "د": "إحسان)"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) إحسان.", "strategy": "استراتيجية الحل الخاطف (اختبار حرف الواو): لمعرفة هل الهمزة تُكتب أم لا في ثانية واحدة، ضع حرف (و) قبل الكلمة وانطقها."}, {"q": "مدرسة بها 400 طالب، نجح منهم 80%، فكم عدد الطلاب الراسبين؟", "options": {"أ": "80،", "ب": "120،", "ج": "320،", "د": "40)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) 80.", "strategy": "استراتيجية الحل الخاطف (النسبة المكملة): لا تضيع وقتك في حساب عدد الناجحين ثم طرحهم من المجموع. اذهب للمطلوب مباشرة: نسبة الناجحين 80%، إذن نسبة الراسبين (20%)."}, {"q": "متوسط درجات 5 طلاب هو 20. إذا أضفنا طالباً سادساً درجته 26، فكم يصبح المتوسط الجديد؟", "options": {"أ": "21،", "ب": "22،", "ج": "23،", "د": "24)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) 21.", "strategy": "استراتيجية الحل الخاطف (تفكيك قانون المتوسط): المتوسط = المجموع ÷ العدد."}, {"q": "أداة التقويم الأنسب لقياس أداء طالب يلقي قصيدة، أو ينفذ مهارة حركية بدنية، أو يجري تجربة في المختبر هي:", "options": {"أ": "الاختبار المقالي،", "ب": "سلم التقدير،", "ج": "السجل القصصي،", "د": "الاستبانة)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) سلم التقدير (Rubric).", "strategy": "استراتيجية الحل الخاطف (تقويم الأداء العملي): أي مهارة تعتمد على \"أداء حركي أو لفظي مباشر\" (كالمهارات الرياضية في التربية البدنية، أو الإلقاء، أو التجارب) يستحيل قياسها باختبار ورقي. هي تتطلب تقييماً متدرجاً لخطوات الأداء، والأداة القياسية لذلك دائماً هي (سلم التقدير)."}, {"q": "أفضل طريقة للتعامل مع طالب انطوائي ويرفض المشاركة في الأنشطة الصفية:", "options": {"أ": "إجباره على المشاركة أمام زملائه،", "ب": "إعطاؤه مهام فردية دائماً،", "ج": "إشراكه في مجموعات صغيرة تدريجياً،", "د": "تحويله للمرشد الطلابي فوراً)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) إشراكه في مجموعات صغيرة تدريجياً.", "strategy": "استراتيجية الحل الخاطف (قاعدة التدرج): الطالب الانطوائي يحتاج إلى بناء ثقة. الإجبار (أ) يكسره، والعزل الفردي (ب) يعزز المشكلة، والتحويل للمرشد (د) تخلٍ عن دور المعلم. الحل التربوي الأنجح دائمًا هو \"التدرج\" عبر المجموعات الصغيرة والآمنة."}, {"q": "أول مرحلة من مراحل التصميم التعليمي الشامل (ADDIE) والتي تُبنى عليها بقية المراحل هي:", "options": {"أ": "التصميم،", "ب": "التطوير،", "ج": "التحليل،", "د": "التقويم)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) التحليل.", "strategy": "استراتيجية الحل الخاطف (المنطق البنائي): حرف (A) في النموذج يرمز لـ Analysis (التحليل). منطقياً، لا يمكنك تصميم أي منهج أو خطة قبل أن \"تحلل\" احتياجات الطلاب، وخصائصهم، والموارد المتاحة. التحليل دائماً يأتي قبل التصميم."}, {"q": "اقتران مثير محايد (مثل صوت الجرس) بمثير طبيعي (مثل الطعام) لاستدعاء استجابة معينة، يمثل المبدأ الأساسي في نظرية:", "options": {"أ": "التعلم الإجرائي،", "ب": "التعلم الشرطي الكلاسيكي،", "ج": "التعلم الاجتماعي،", "د": "المحاولة والخط"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التعلم الشرطي الكلاسيكي.", "strategy": "استراتيجية الحل الخاطف (مفاتيح بافلوف): العبارة (اقتران + مثير محايد + مثير طبيعي) هي البصمة العلمية لتجربة الكلب والجرس للعالم (بافلوف)، وتُعرف باسم \"الاشتراط الكلاسيكي\". لا تناقش بقية الخيارات عند رؤية هذه الثلاثية."}, {"q": "استراتيجية تدريسية تعتمد على تمثيل المعرفة بصرياً لتوضيح العلاقات الهرمية أو الشبكية بين المفاهيم:", "options": {"أ": "العصف الذهني،", "ب": "خرائط المفاهيم،", "ج": "لعب الأدوار،", "د": "الاستقصاء)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) خرائط المفاهيم.", "strategy": "استراتيجية الحل الخاطف (ترجمة الوصف): تنظيم الأفكار على شكل \"رسم بصري\" يربط الكلمات بأسهم لتوضيح \"العلاقات\" بينها هو التعريف الحرفي لـ (خرائط المفاهيم Concept Maps)."}, {"q": "التربية التي تركز على الجانب المعرفي، والروحي، والجسدي، وتوازن بين متطلبات الدنيا والآخرة هي التربية:", "options": {"أ": "البراغماتية،", "ب": "الإسلامية،", "ج": "المثالية،", "د": "الطبيعية)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الإسلامية.", "strategy": "استراتيجية الحل الخاطف (مفتاح التوازن والشمول): الفلسفات الغربية تميل للتطرف (المثالية للروح، والبراغماتية للمنفعة الدنيوية). أما (الشمول، والتوازن بين الروح والجسد) فهو الطابع المميز للتربية الإسلامية، وهو المبدأ الذي أصلت له العديد من الأدبيات التربوية"}, {"q": "إذا كان مع المعلم ٤٠٠ ريال، وصرف ربعها في شراء أدوات مدرسية، فكم المتبقي معه؟", "options": {"أ": "١٠٠،", "ب": "٢٠٠،", "ج": "٣٠٠،", "د": "٣٥٠)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) ٣٠٠.", "strategy": "استراتيجية الحل الخاطف (قاعدة الاستبعاد الذهني): الربع يعني (القسمة على ٤). ربع الـ ٤٠٠ هو ١٠٠. السؤال يطلب (المتبقي) وليس ما تم صرفه. إذن ٤٠٠ - ١٠٠ = ٣٠٠. احذر دائماً من الخيار الأول (أ) في أسئلة الرياضيات؛ غالباً ما يكون فخاً يمثل الخطوة الأولى من الحل وليس النتيجة النهائية."}, {"q": "عندما يطلب معلم التربية البدنية من الطلاب أداء مهارة \"الوثب الطويل\" بشكل متوافق وسلس دون أخطاء، فإنه يستهدف مستوى:", "options": {"أ": "الملاحظة،", "ب": "التجريب،", "ج": "الإتقان،", "د": "الإبداع)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) الإتقان.", "strategy": "استراتيجية الحل الخاطف (مفتاح التوافق والسلاسة): في المجال المهاري للأداء الجسدي والحركي، الأداء \"بدون أخطاء\" وبشكل \"آلي وسلس\" هو المعنى الحرفي لمستوى (الإتقان). الإبداع يتطلب ابتكار حركة جديدة، والملاحظة هي مجرد المشاهدة بالعين."}, {"q": "قسم المعلم طلابه إلى مجموعات، وكل طالب في المجموعة أخذ جزءاً من الدرس ليتعلمه مع أقرانه من المجموعات الأخرى (في مجموعة خبراء)، ثم عاد ليعلمه لمجموعته الأصلية. هذه الاستراتيجية تسمى:", "options": {"أ": "العصف الذهني،", "ب": "جيكسو Jigsaw،", "ج": "لعب الأدوار،", "د": "حل المشكلات)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) جيكسو Jigsaw (التعلم التكاملي).", "strategy": "استراتيجية الحل الخاطف (مفتاح التجزئة والعودة): أي سؤال يتضمن هذه الثلاثية: (كل طالب يأخذ جزءاً + يذهب ليتعلمه مع غيره + يعود ليعلم مجموعته الأصلية) هو التعريف الحصري لاستراتيجية (الجيجساو / Jigsaw). لا تضيع وقتك في قراءة باقي الخيارات."}, {"q": "أي الأفعال التالية كُتبت ألفه المتطرفة بشكل صحيح إملائياً؟", "options": {"أ": "دعى،", "ب": "بكا،", "ج": "رجى،", "د": "قضى)"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) قضى.", "strategy": "استراتيجية الحل الخاطف (اختبار الفعل المضارع): للنجاة من فخ الألف المقصورة والممدودة، هات الفعل المضارع فوراً في عقلك:"}, {"q": "أي مما يلي يعتبر دافعاً داخلياً للتعلم؟", "options": {"أ": "الحصول على مكافأة مالية،", "ب": "إرضاء الوالدين،", "ج": "الرغبة في اكتشاف معلومة جديدة،", "د": "تجنب عقاب المعلم)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) الرغبة في اكتشاف معلومة جديدة.", "strategy": "استراتيجية الحل الخاطف (استبعاد المحفزات الخارجية): المال، رضا الناس، وتجنب العقاب كلها تأتي من \"الخارج\" (دافعية خارجية). الشغف، حب الاستطلاع، وتحدي الذات (كالاكتشاف) هي الأمور الوحيدة التي تنبع من \"داخل\" عقل الإنسان."}, {"q": "اختبارات الرخص المهنية للمعلمين تعتبر اختبارات:", "options": {"أ": "محكية المرجع،", "ب": "معيارية المرجع،", "ج": "تشخيصية،", "د": "تكوينية)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) محكية المرجع.", "strategy": "استراتيجية الحل الخاطف (قاعدة شرط الاجتياز): أي اختبار يتطلب الحصول على درجة معينة للنجاح (مثل ٥٠ للرخصة، أو اجتياز نسبة مئوية محددة) هو اختبار \"محكي المرجع\" لأن هناك (محك/شرط) مسبق للنجاح لا يتأثر بمستوى بقية المختبرين. المعياري يقارن الطالب بغيره كالقدرات العامة."}, {"q": "قيام طالب بنشر شائعات أو صور مسيئة لزميله عبر وسائل التواصل الاجتماعي يُصنف ضمن:", "options": {"أ": "الفجوة الرقمية،", "ب": "التنمر الإلكتروني،", "ج": "الأمية الرقمية،", "د": "الهندسة الاجتماعية)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التنمر الإلكتروني.", "strategy": "استراتيجية الحل الخاطف (الربط المباشر للأذى): الإساءة المتعمدة، التهديد، أو نشر الشائعات بهدف الإضرار النفسي عبر التقنية هو التعريف المعتمد لـ \"التنمر الإلكتروني\". الفجوة والأمية تتعلق بنقص المهارات أو عدم توفر الأجهزة، ولا علاقة لها بالأذى المتعمد."}, {"q": "قدرة المعلم على معرفة كل ما يدور في الفصل في كل الأوقات، وانتباهه المستمر لسلوكيات الطلاب كأن لديه عيوناً في مؤخرة رأسه، تُعرف بـ:", "options": {"أ": "التداخل،", "ب": "اليقظة / الوعي بما يدور،", "ج": "الزخم،", "د": "التغذية الراجعة)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) اليقظة (الوعي بما يدور - With-it-ness).", "strategy": "استراتيجية الحل الخاطف (مصطلحات العالم كونين): هذه من أشهر الأسئلة في الإدارة الصفية. مصطلح \"الانتباه المستمر ومعرفة كل ما يدور\" يُترجم حصراً في علم التربية إلى كلمة (اليقظة)."}, {"q": "العلاقة بين كلمتي (الابتكار) و (الإبداع) في النص القرائي هي علاقة:", "options": {"أ": "تضاد،", "ب": "ترادف،", "ج": "تضمين،", "د": "سبب ونتيجة)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) ترادف.", "strategy": "استراتيجية الحل الخاطف (توحيد المعنى الذهني): الكلمتان تشيران إلى عملية الإتيان بشيء جديد أو غير مسبوق، فهما تحملان نفس المعنى تقريباً، وهذا هو \"الترادف\". معرفة المترادفات توفر عليك وقتاً طويلاً في قراءة وفهم النصوص الطويلة في القسم اللفظي."}, {"q": "المعلم الذي يرى أن الطالب يبني معرفته بنفسه من خلال تفاعله المباشر مع البيئة والمهام، ينطلق من الفلسفة:", "options": {"أ": "السلوكية،", "ب": "البنائية،", "ج": "الإنسانية،", "د": "المعرفية)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) البنائية.", "strategy": "استراتيجية الحل الخاطف (تطابق الاسم مع الفعل): الكلمة المفتاحية في السؤال \"يبني معرفته بنفسه\" تدلك مباشرة وبلا تفكير عميق على النظرية (البنائية). السلوكية تعتمد على التلقين والتعزيز، والمعرفية تعتمد على معالجة الدماغ للمعلومات."}, {"q": "أداة التقويم التي تتضمن جمعاً منظماً لأعمال الطالب وإنجازاته عبر الزمن، لتبين مدى تقدمه في المادة الدراسية هي:", "options": {"أ": "السجل القصصي،", "ب": "قائمة الشطب،", "ج": "ملف الإنجاز،", "د": "سلم التقدير)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) ملف الإنجاز (Portfolio).", "strategy": "استراتيجية الحل الخاطف (مفتاح التجميع الزمني): أي سؤال يحتوي على كلمتي (جمع أعمال الطالب + تتبع نموه/تقدمه عبر فترة)، الإجابة الحصرية له هي \"ملف الإنجاز\". السجل القصصي للسلوكيات، وسلم التقدير للمهارات."}, {"q": "إبعاد أو إزالة مثير مزعج عن الطالب (مثل إعفائه من رسوم أو واجب) نتيجة قيامه بسلوك مرغوب فيه (مثل التفوق) يُسمى:", "options": {"أ": "تعزيز إيجابي،", "ب": "نتيجة قيامه بسلوك مرغوب فيه (مثل التفوق) يُسمى:", "ج": "عقاب إيجابي،", "د": "عقاب سلبي)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) تعزيز سلبي.", "strategy": "استراتيجية الحل الخاطف (المعادلة الرياضية للسلوك): * السلوك (مرغوب) = إذن العملية هي (تعزيز)."}, {"q": "لتلبية احتياجات الطلاب الذين يتمتعون بـ \"الذكاء البصري المكاني\"، يفضل أن يعتمد المعلم بكثرة على:", "options": {"أ": "المناقشة والحوار،", "ب": "الخرائط الذهنية والرسوم،", "ج": "التجارب العملية الحركية،", "د": "الأناشيد والتنغيم)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الخرائط الذهنية والرسوم.", "strategy": "استراتيجية الحل الخاطف (المطابقة الحسية): * بصري/مكاني = رسوم، ألوان، خرائط."}, {"q": "أفضل أسلوب مبدئي للتعامل مع السلوكيات المزعجة البسيطة التي تحدث (لأول مرة) من طالب غير معتاد عليها (مثل إخراج صوت بالقلم):", "options": {"أ": "التوبيخ العلني،", "ب": "الإحالة للمرشد،", "ج": "التجاهل المخطط،", "د": "الحرمان من الفسحة)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) التجاهل المخطط (الإطفاء).", "strategy": "استراتيجية الحل الخاطف (قاعدة التدخل الأدنى): السلوك \"البسيط\" والعابر الذي لا يضر أحداً ولا يعطل الدرس بشكل خطير، علاجه التربوي الأول هو \"التجاهل/الإطفاء\" لكي لا يحصل الطالب على الانتباه الذي يبحث عنه."}, {"q": "أي من الأفعال التالية يُستخدم لصياغة هدف سلوكي يقيس مستوى \"الفهم والاستيعاب\"؟", "options": {"أ": "يعدد،", "ب": "يشرح،", "ج": "يصمم،", "د": "يحكم)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) يشرح (أو يفسر).", "strategy": "استراتيجية الحل الخاطف (ترجمة الفعل):"}, {"q": "القراءة السريعة التي تهدف إلى البحث عن معلومة محددة جداً في وقت قصير (مثل البحث عن رقم هاتف في دليل، أو اسم في قائمة) تسمى القراءة:", "options": {"أ": "التحليلية،", "ب": "الناقدة،", "ج": "التمشيطية،", "د": "التصفح)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) التمشيطية.", "strategy": "استراتيجية الحل الخاطف (الفرق بين التصفح والتمشيط):"}, {"q": "المنصات الإلكترونية الشاملة التي تستخدمها المدارس لرفع المقررات، إعطاء الواجبات، ومتابعة درجات الطلاب (مثل منصة مدرستي أو بلاك بورد) تُعرف اختصاراً بـ:", "options": {"أ": "SPSS،", "ب": "LMS،", "ج": "CMS،", "د": "تُعرف اختصاراً بـ:"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) LMS.", "strategy": "استراتيجية الحل الخاطف (الاختصار التقني المباشر): (LMS) تعني Learning Management System (نظام إدارة التعلم). أي منصة تدير علاقة المعلم بالطالب والمحتوى تندرج تحت هذا الاختصار."}, {"q": "المبرر الرئيسي والتركيز الأساسي لإنشاء وتفعيل مجتمعات التعلم المهنية (PLCs) داخل المدرسة هو:", "options": {"أ": "تقليل العبء الإداري على المدير،", "ب": "تحسين تعلم الطلاب ورفع تحصيلهم،", "ج": "تقييم المعلمين لبعضهم،", "د": "تفعيل التكنولوجيا)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) تحسين تعلم الطلاب ورفع تحصيلهم.", "strategy": "استراتيجية الحل الخاطف (بوصلة التربية): في أي سؤال يسأل عن \"الهدف النهائي\" لأي برنامج تدريبي أو تطويري للمعلم، اختر دائماً الخيار الذي ينعكس على (مصلحة الطالب وتحصيله). الطالب هو محور العملية التعليمية."}, {"q": "اشترى معلم حقيبة بخصم ٢٠٪، فإذا كان مقدار الخصم يعادل ٥٠ ريالاً، فكم كان السعر الأصلي للحقيبة قبل الخصم؟", "options": {"أ": "١٠٠،", "ب": "٢٠٠،", "ج": "٢٥٠،", "د": "٥٠٠)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) ٢٥٠.", "strategy": "استراتيجية الحل الخاطف (المضاعفة الذهنية):"}, {"q": "تقسيم المادة العلمية إلى خطوات صغيرة متسلسلة، يُعطى الطالب فيها تغذية راجعة فورية بعد كل خطوة لينتقل للتي تليها، هو أساس أسلوب:", "options": {"أ": "التعلم التعاوني،", "ب": "", "ج": "العصف الذهني،", "د": "لعب الأدوار)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التعليم المبرمج.", "strategy": "استراتيجية الحل الخاطف (مفاتيح سكينر): الثلاثية (خطوات صغيرة + تغذية راجعة فورية + تعلم فردي) هي التعريف الحصري للتعليم \"المبرمج\" الذي أُسس على قواعد النظرية السلوكية لـ \"سكينر\"."}, {"q": "أوجد التباين إذا علمت بأن الانحراف المعياري يساوي ٤؟", "options": {"أ": "٢،", "ب": "٨،", "ج": "١٦،", "د": "٢٤)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) ١٦.", "strategy": "استراتيجية الحل الخاطف (عملية التربيع المباشرة): القاعدة الإحصائية صارمة ولا تقبل التشتت:"}, {"q": "قام المعلم بإعداد مشهد تمثيلي لحريق، ثم قام الطلاب بتمثيل المشهد بأنفسهم واستخدام طفاية الحريق فعلياً. هذا النشاط يُصنف ضمن:", "options": {"أ": "الخبرة المجردة،", "ب": "الخبرة المحسوسة،", "ج": "الخبرة شبه المحسوسة،", "د": "الملاحظة)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الخبرة المحسوسة (أو الممارسة العملية المباشرة).", "strategy": "استراتيجية الحل الخاطف (مفتاح الأداء البدني): تماماً كما في التربية البدنية، عندما يقوم الطالب بـ \"أداء حركي واقعي\" واستخدام يديه وجسده في التنفيذ (مثل استخدام الطفاية)، فهذه قمة \"الخبرة المحسوسة المباشرة\". المجرد للكلمات، وشبه المحسوس للنماذج والعروض."}, {"q": "\"أن يكون المواطن لبنة صالحة في المجتمع ويساهم في بنائه\"، هذا المبدأ يمثل:", "options": {"أ": "التربية للحياة،", "ب": "التربية المهنية،", "ج": "التربية الذاتية،", "د": "التربية التخصصية)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) التربية للحياة.", "strategy": "استراتيجية الحل الخاطف (الربط الوظيفي للمصطلح): ربط الطالب بمجتمعه، وجعله عنصراً فاعلاً في يومياته وتفاعلاته العامة هو الترجمة الدقيقة لفلسفة \"التربية للحياة\" (Education for Life). استبعد المهنية والتخصصية لأنها تركز على الوظيفة فقط."}, {"q": "أي مما يلي لا يعتبر من الذكاءات المتعددة في نظرية جاردنر؟", "options": {"أ": "الذكاء اللغوي،", "ب": "الذكاء المنطقي الرياضي،", "ج": "الذكاء المجرد،", "د": "الذكاء الحركي)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) الذكاء المجرد.", "strategy": "استراتيجية الحل الخاطف (التفريق بين النوع والمستوى): جاردنر قسّم الذكاء لمجالات ملموسة (لغوي، حركي، موسيقي، اجتماعي...). أما مصطلح \"المجرد\" فهو ليس نوعاً من الذكاء، بل هو (مستوى من مستويات التفكير) في نظرية بياجيه."}, {"q": "ما هو أفضل مقياس إحصائي لإيجاد العلاقة الارتباطية بين (جنس الطالب: ذكر/أنثى) و(رضاه عن المدرسة: راضٍ/غير راضٍ)؟", "options": {"أ": "معامل بيرسون،", "ب": "ذكر/أنثى) و(رضاه عن المدرسة: راضٍ/غير راضٍ)؟", "ج": "معامل فاي Phi،", "د": ""}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) معامل فاي (Phi).", "strategy": "استراتيجية الحل الخاطف (شفرة المتغيرات الثنائية): لا تشتت نفسك بأنواع الإحصاء؛ احفظ هذه القاعدة المباشرة: عندما يكون كلا المتغيرين عبارة عن \"خيارات ثنائية فقط\" (ذكر/أنثى) و (نعم/لا)، فإن المعامل الوحيد المستخدم هو (فاي - Phi). بيرسون للأرقام، وسبيرمان للرتب."}, {"q": "يسعى المعلم فهد لتطوير خططه التدريسية باستمرار، ويفكر دائماً في دروسه السابقة ليحدد ما الذي سار بشكل جيد وما الذي يحتاج إلى تعديل. أنسب ممارسة تصف ما يقوم به فهد هي:", "options": {"أ": "الاستفادة من نتائج التقويم الذاتي،", "ب": "التخطيط العشوائي،", "ج": "التقويم التشخيصي،", "د": "البحث الأساسي)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) الاستفادة من نتائج التقويم الذاتي (التأمل).", "strategy": "استراتيجية الحل الخاطف (تطابق الفعل مع الأداة): (التفكير فيما مضى + استخراج الإيجابيات والسلبيات) = عملية تقويم ذاتي (مراجعة نقدية). المعلم هنا يُقوّم أداءه ليطور خطته المستقبلية."}, {"q": "برنامج عروض تقديمية يتميز بعدم اعتماده على \"الشرائح المتتالية\" التقليدية، بل يعتمد على خريطة أو مساحة عمل واحدة (Canvas) يتم التكبير والتصغير فيها للتنقل بين الأفكار:", "options": {"أ": "PowerPoint،", "ب": "Prezi،", "ج": "Keynote،", "د": "Word)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) Prezi (بريزي).", "strategy": "استراتيجية الحل الخاطف (المفتاح البصري للبرنامج): * شرائح تقليدية = بوربوينت (أو كينوت للماك)."}, {"q": "توضع النقطتان الرأسيتان (:) في جميع الحالات الآتية ما عدا:", "options": {"أ": "بعد القول ومشتقاته،", "ب": "قبل ذكر الأمثلة،", "ج": "بين الشيء وأقسامه،", "د": "في نهاية الجملة التعجبية)"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) في نهاية الجملة التعجبية.", "strategy": "استراتيجية الحل الخاطف (قاعدة التخصيص المطلق): الجملة التعجبية لها علامة حصرية واحدة لا تشاركها فيها أي علامة أخرى وهي (!). النقطتان الرأسيتان دائمًا تسبقان التفصيل أو القول."}, {"q": "إدراك الطفل أن كمية الماء لا تتغير إذا سكبناها من كأس عريض وقصير إلى كأس ضيق وطويل، يسمى مبدأ (الاحتفاظ)، ويظهر بوضوح في مرحلة:", "options": {"أ": "العمليات المجردة،", "ب": "ما قبل العمليات،", "ج": "العمليات المادية/المحسوسة،", "د": "الحس حركية)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) العمليات المادية/المحسوسة.", "strategy": "استراتيجية الحل الخاطف (الربط الزمني للمهارة): مهارة (الاحتفاظ - Conservation) أي إدراك ثبات الحجم والوزن رغم تغير الشكل، هي البصمة المميزة التي ينضج بها عقل الطفل في مرحلة (العمليات المادية)، وهي مرحلة المرحلة الابتدائية (٧ - ١١ سنة)."}, {"q": "عند صياغة القواعد الصفية مع الطلاب في بداية العام، يجب أن يراعي المعلم أن تكون هذه القواعد:", "options": {"أ": "عامة جداً ومفتوحة،", "ب": "مصاغة بشكل إيجابي ومحددة،", "ج": "تركز على العقوبات،", "د": ""}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) مصاغة بشكل إيجابي ومحددة.", "strategy": "استراتيجية الحل الخاطف (قاعدة توجيه السلوك): الدماغ البشري يستجيب للتوجيه الإيجابي أسرع. بدلاً من القاعدة السلبية \"لا تتحدث دون إذن\"، الصياغة التربوية الصحيحة هي \"ارفع يدك قبل التحدث\". استبعد فوراً أي خيار يدعو للقواعد السلبية، الكثيرة، أو الغامضة."}, {"q": "التعلم الذي يحدث فجأة بعد محاولات فاشلة، نتيجة إدراك المتعلم للعلاقات بين عناصر الموقف التعليمي، يُسمى:", "options": {"أ": "المحاولة والخطأ،", "ب": "الاستبصار،", "ج": "الإشراط الإجرائي،", "د": "التعلم الاجتماعي)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الاستبصار.", "strategy": "استراتيجية الحل الخاطف (مفتاح الفهم المفاجئ): بمجرد رؤية كلمة (فجأة) مقترنة بـ (إدراك العلاقات / الفهم العميق للموقف ككل)، فالإجابة القطعية هي \"الاستبصار\" (Insight) التابعة لمدرسة الجشطلت. \"المحاولة والخطأ\" تعتمد على التكرار الأعمى وليس الإدراك."}, {"q": "الإجراءات المتفق عليها التي يقوم بها المعلم والطلاب يومياً لتنظيم الحركة، مثل طريقة توزيع الأوراق أو الاستئذان، تُسمى:", "options": {"أ": "القواعد الصفية،", "ب": "الروتين الصفي،", "ج": "التخطيط،", "د": "الإدارة الذاتية)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الروتين الصفي.", "strategy": "استراتيجية الحل الخاطف (التفريق القطعي): * لتنظيم (حركة وإجراءات متكررة بلا عقوبات) = روتين."}, {"q": "أي من أدوات التعلم الإلكتروني الآتية يُصنف ضمن التعلم \"المتزامن\"؟", "options": {"أ": "البريد الإلكتروني،", "ب": "الفصول الافتراضية،", "ج": "المنتديات،", "د": "المدونات)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الفصول الافتراضية.", "strategy": "استراتيجية الحل الخاطف (شرط الحضور اللحظي): التعلم \"المتزامن\" يعني (المعلم والطالب متواجدان في نفس اللحظة). الأداة الوحيدة التي تتطلب بثاً حياً وتواجداً في نفس اللحظة هي (الفصول الافتراضية مثل زووم أو تيمز). البقية تتيح الرد في أوقات مختلفة (غير متزامن)."}, {"q": "أفضل الممارسات التربوية لتلبية الاحتياجات المعرفية للطلاب الموهوبين داخل المدرسة هي برامج:", "options": {"أ": "الإثراء والتسريع،", "ب": "التكرار والتدريب،", "ج": "", "د": "زيادة الواجبات المنزلية)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) الإثراء والتسريع.", "strategy": "استراتيجية الحل الخاطف (المعادلة الثابتة للموهبة): الطالب الموهوب يشعر بالملل من المنهج العادي. علاجه التربوي المعتمد عالمياً يتلخص في مسارين فقط لا ثالث لهما: (الإثراء = تزويده بمعلومات ومشاريع أعمق)، أو (التسريع = نقله لصف أعلى)."}, {"q": "جهاز كهربائي سعره 1200 ريال، أُجري عليه تخفيض بنسبة 25%، فكم أصبح سعره الجديد؟", "options": {"أ": "900،", "ب": "800،", "ج": "300،", "د": "1000)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) 900.", "strategy": "استراتيجية الحل الخاطف (تحويل النسبة لكسر): النسبة 25% تعني دائماً (الرُّبع)."}, {"q": "طالب يتحرك باستمرار في مكانه، يقاطع المعلم، يندفع في الإجابة قبل اكتمال السؤال، ولا يستطيع التركيز في مهمة واحدة لوقت طويل. التشخيص الأقرب لحالته:", "options": {"أ": "صعوبات تعلم،", "ب": "فرط الحركة وتشتت الانتباه،", "ج": "توحد،", "د": "بطء تعلم)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) فرط الحركة وتشتت الانتباه (ADHD).", "strategy": "استراتيجية الحل الخاطف (تطابق الأعراض): الثلاثية السلوكية (حركة مفرطة + اندفاعية + قلة تركيز) لا تشير إلى ضعف في القدرات العقلية أو الأكاديمية، بل هي التعريف الحرفي والتشخيصي الدقيق لاضطراب (ADHD)."}, {"q": "عندما يقوم المعلم بحضور حصة دراسية لمعلم آخر في نفس تخصصه بهدف ملاحظة أساليبه التدريسية والاستفادة منها، فإن هذه الممارسة تُعرف بـ:", "options": {"أ": "التعليم المصغر،", "ب": "الزيارات المتبادلة،", "ج": "التدريس التأملي،", "د": "البحث الإجرائي)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الزيارات المتبادلة (زيارة الأقران).", "strategy": "استراتيجية الحل الخاطف (تحديد الفاعل والمكان): (معلم يزور معلماً داخل الفصل المعني) = زيارات متبادلة. (معلم يتدرب أمام زملائه في قاعة لربع ساعة) = تعليم مصغر. (معلم يراجع نفسه) = تأملي."}, {"q": "الكلمة التي كُتبت بشكل إملائي صحيح في الجملة التالية (وقفتُ احتراماً للمعلم):", "options": {"أ": "وقفتة،", "ب": "وقفتُ،", "ج": "وقفتو،", "د": "وقفةُ)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) وقفتُ.", "strategy": "استراتيجية الحل الخاطف (قاعدة الأفعال): التاء التي تتصل بنهاية (الأفعال) سواء كانت تاء الفاعل (تُ، تَ، تِ) أو تاء التأنيث الساكنة (تْ)، تُكتب دائماً مفتوحة (ت). التاء المربوطة (ة) تتصل بالأسماء فقط."}, {"q": "عندما يبدأ المعلم درسه بعرض موقف محير أو ظاهرة غير مألوفة تثير تساؤلات الطلاب، ثم يطلب منهم صياغة فرضيات واختبارها للوصول للسبب، فإنه يطبق استراتيجية:", "options": {"أ": "العرض المباشر،", "ب": "حل المشكلات،", "ج": "المحاضرة،", "د": "خرائط المفاهيم)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) حل المشكلات (أو الاستقصاء).", "strategy": "استراتيجية الحل الخاطف (مراحل المنهج العلمي): وجود (موقف محير/عقبة) يليه (صياغة فرضيات) ثم (اختبارها) هي الخطوات الأكاديمية الصارمة لاستراتيجية \"حل المشكلات\". أي خيار آخر لا يتضمن هذه السلسلة المنطقية."}, {"q": "المعلم الذي يسعى لقياس قدرة طلابه على \"تنظيم الأفكار، والتعبير الكتابي، وربط المعلومات\" يجب أن يستخدم اختبارات:", "options": {"أ": "المزاوجة/المطابقة،", "ب": "الاختيار من متعدد،", "ج": "المقالية،", "د": "الصواب والخط"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) المقالية.", "strategy": "استراتيجية الحل الخاطف (وظيفة الأداة): أسئلة الموضوعية (خيارات، صح وخطأ، توصيل) تقيس التذكر والفهم والتطبيق بدقة عالية. لكن المهارات العليا التي تتطلب \"إنتاجاً، ترتيب أفكار، وتعبيراً شخصياً بصياغة الطالب\" لا يمكن قياسها إلا بالأسئلة (المقالية / الإنشائية)."}, {"q": "كلف معلم طلابه بتصميم جسر يطبقون فيه قوانين الفيزياء، ويحسبون زواياه رياضياً، مع الاهتمام بـ \"الجماليات المعمارية والزخرفة الخارجية\" للجسر. هذا المشروع يمثل مدخل:", "options": {"أ": "STEM،", "ب": "STEAM،", "ج": "TPACK،", "د": "ADDIE)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) STEAM.", "strategy": "استراتيجية الحل الخاطف (مفتاح حرف A): * منهج (STEM) يدمج 4 تخصصات: علوم، تقنية، هندسة، رياضيات."}, {"q": "المفهوم الإداري والتربوي الذي يركز على \"أداء العمل الصحيح من المرة الأولى\"، والاعتماد على \"التحسين المستمر\" لتلبية رضا المستفيدين، يُعرف بـ:", "options": {"أ": "الإدارة بالأهداف،", "ب": "الجودة الشاملة،", "ج": "القيادة التحويلية،", "د": "الإدارة الصفية)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الجودة الشاملة.", "strategy": "استراتيجية الحل الخاطف (شفرة التحسين المستمر): في علوم الإدارة التربوية، عبارة \"التحسين المستمر\" (Continuous Improvement) هي البصمة الوراثية الحصرية لمفهوم (إدارة الجودة الشاملة). لا تفكر في أي خيار آخر عند رؤية هذا المفتاح."}, {"q": "استخدام المعلم لمستشعرات حيوية وساعات ذكية يرتديها الطلاب لقياس جودة النوم، ومعدل النبض، ومستوى التعافي الرياضي، ثم ربط هذه الأجهزة بالإنترنت لتحليل البيانات وتوجيه الأنشطة البدنية، يندرج تحت تقنية:", "options": {"أ": "الواقع المعزز،", "ب": "إنترنت الأشياء،", "ج": "الحوسبة السحابية،", "د": "الواقع الافتراضي)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) إنترنت الأشياء (IoT).", "strategy": "استراتيجية الحل الخاطف (مفتاح الأجهزة المتصلة): عندما تتصل أجهزة مادية (مثل الساعات الذكية، أو أجهزة التتبع) بشبكة الإنترنت لتبادل البيانات دون تدخل بشري مباشر، فهذا هو التعريف الدقيق لـ \"إنترنت الأشياء\"."}, {"q": "استخدام برامج قادرة على تحليل إجابات الطالب السابقة، ثم \"توليد\" أسئلة جديدة ومسارات تعلم مخصصة تتكيف مع مستوى الطالب وصعوباته بشكل آلي، هو تطبيق لـ:", "options": {"أ": "الذكاء الاصطناعي،", "ب": "الواقع الافتراضي،", "ج": "الفصول المقلوبة،", "د": "الرحلات المعرفية)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) الذكاء الاصطناعي.", "strategy": "استراتيجية الحل الخاطف (الآلة التي تفكر وتتكيف): الكلمات المفتاحية هنا هي (توليد، تحليل البيانات آلياً، التكيف مع مستوى الطالب). أي نظام حاسوبي \"يحاكي القدرات الذهنية\" لتقديم محتوى مخصص أو توليد نصوص وأسئلة هو تطبيق مباشر للذكاء الاصطناعي."}, {"q": "المعلم الذي يمتلك القدرة على اختيار أداة التقنية المناسبة (مثل جهاز عرض)، لتدريس محتوى علمي معين (قانون الجاذبية)، باستخدام طريقة التدريس الأنسب (الاستقصاء)، يُعتبر محققاً لنموذج:", "options": {"أ": "SAMR،", "ب": "TPACK،", "ج": "", "د": "SWOT)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) TPACK.", "strategy": "استراتيجية الحل الخاطف (مثلث المعرفة): اختصار TPACK يمثل تقاطع ثلاثة أنواع من المعرفة: (التقنية + المحتوى + البيداغوجيا/طرق التدريس). إذا جمع السؤال هذه العناصر الثلاثة معاً، فالإجابة حتماً هي TPACK."}, {"q": "تطبيق في الجهاز اللوحي يسمح للطالب بتوجيه الكاميرا نحو صفحة الكتاب المدرسي، ليظهر له مجسم ثلاثي الأبعاد ينبض فوق الصفحة الحقيقية. هذه التقنية تسمى:", "options": {"أ": "الواقع المعزز،", "ب": "الواقع الافتراضي،", "ج": "", "د": "التعلم المدم"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) الواقع المعزز (AR).", "strategy": "استراتيجية الحل الخاطف (قاعدة الانفصال عن الواقع):"}, {"q": "كلف المعلم مجموعة من الطلاب بعمل مشروع مشترك. استخدم الطلاب برامج (العروض التقديمية والجداول الإلكترونية) عبر الإنترنت، حيث كانوا يقومون بالتعديل على نفس الملف في نفس اللحظة وكل منهم في منزله. هذه الممارسة تعتمد على تقنية:", "options": {"أ": "الواقع المعزز،", "ب": "الحوسبة السحابية،", "ج": "البريد الإلكتروني،", "د": "إنترنت الأشياء)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الحوسبة السحابية.", "strategy": "استراتيجية الحل الخاطف (التحرير التعاوني المتزامن): البرامج التي تعمل على متصفح الإنترنت دون تحميل (مثل تطبيقات Google Docs, Sheets, Slides) وتسمح بالتعديل المشترك في نفس اللحظة، هي التطبيق التربوي الأبرز لـ (الحوسبة السحابية)."}, {"q": "استخدام المعلم لنظام يمنح الطلاب (نقاطاً، أوسمة، ولوحات شرف) عند إنجازهم للمهام الأكاديمية وحل الواجبات لزيادة دافعيتهم، يُعرف بـ:", "options": {"أ": "التعلم باللعب،", "ب": "التلعيب،", "ج": "التعلم المبرمج،", "د": "المحاكاة)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التلعيب (Gamification).", "strategy": "استراتيجية الحل الخاطف (الفرق بين اللعبة والتلعيب): * ممارسة ألعاب فعلية (كالبازل أو المكعبات) للتعلم = التعلم باللعب."}, {"q": "منصات تعليمية تقدم دورات ومساقات مفتوحة عبر الإنترنت، تتيح تسجيل أعداد ضخمة جداً من المتعلمين من جميع أنحاء العالم في وقت واحد (مثل منصة رواق أو كورسيرا)، يُرمز لها بـ:", "options": {"أ": "MOOCs،", "ب": "LMS،", "ج": "CMS،", "د": "HTML)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) MOOCs.", "strategy": "استراتيجية الحل الخاطف (الترجمة الحرفية للاختصار): حرف (M) يرمز لـ Massive (ضخم/أعداد هائلة)، و (O) لـ Open (مفتوح). بمجرد رؤية عبارة \"أعداد ضخمة ومفتوحة للجميع عبر الإنترنت\"، اختر MOOCs فوراً."}, {"q": "بدلاً من إعطاء محاضرة فيديو مدتها ساعة، قام المعلم بتقسيم المحتوى إلى 10 مقاطع فيديو قصيرة جداً (مدتها 3 دقائق)، كل مقطع يركز على مهارة واحدة محددة يسهل استيعابها من شاشة الهاتف المحمول. هذا الأسلوب يُسمى:", "options": {"أ": "التعلم المقلوب،", "ب": "التعلم المصغر،", "ج": "التعلم المدمج،", "د": "التعلم الذاتي)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التعلم المصغر (Microlearning).", "strategy": "استراتيجية الحل الخاطف (الجرعات المركزة): أي تقنية تعليمية تعتمد على تقديم المحتوى في \"كبسولات أو جرعات صغيرة ومركّزة جداً\" لمعالجة مشكلة تشتت الانتباه السريع، تُسمى مباشرة (التعلم المصغر)."}, {"q": "ورد في النص أن العالم ابن خلدون وُلد عام (٧٣٢ هـ). هذا يعني أنه وُلد في:", "options": {"أ": "النصف الأول من القرن السابع،", "ب": "النصف الأول من القرن الثامن،", "ج": "النصف الثاني من القرن السابع،", "د": "النصف الثاني من القرن الثامن)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) النصف الأول من القرن الثامن.", "strategy": "استراتيجية الحل الخاطف (قاعدة +1 السحرية): * لمعرفة القرن: انظر لخانة المئات والآلاف (هنا ٧) وأضف لها ١ $\\leftarrow$ (القرن الثامن)."}, {"q": "في عبارة \"استعارت هند الكتاب من المكتبة وقرأته\"، الهاء في كلمة (قرأته) تعود على:", "options": {"أ": "هند،", "ب": "المكتبة،", "ج": "الكتاب،", "د": "الاستعارة)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) الكتاب.", "strategy": "استراتيجية الحل الخاطف (قاعدة أقرب مذكور مطابق): الضمير يعود دائماً على (أقرب اسم يسبقه ويطابقه في التذكير والتأنيث). \"قرأته\" (مذكر غائب)، أقرب اسم مذكر قبله هو \"الكتاب\". لا يمكن أن يعود للمكتبة (لأنها مؤنث: قرأتها)."}, {"q": "العلاقة التي تدل عليها كلمة (بيد أن) أو (غير أن) في النص هي علاقة:", "options": {"أ": "تعليل،", "ب": "نتيجة،", "ج": "استدراك،", "د": "تفصيل)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) استدراك.", "strategy": "استراتيجية الحل الخاطف (مفاتيح التصحيح الذهني): الكلمات (لكن، بيد أن، غير أن، على الرغم من) وظيفتها اللغوية الوحيدة هي منع الفهم الخاطئ وتصحيح المسار، وهذا ما يسمى حصراً بـ (الاستدراك)."}, {"q": "\"اجتهد الطالب في دراسته، فحصل على التفوق\". علاقة جملة (فحصل على التفوق) بما قبلها هي:", "options": {"أ": "سبب،", "ب": "نتيجة،", "ج": "تضاد،", "د": "ترادف)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) نتيجة.", "strategy": "استراتيجية الحل الخاطف (اختبار \"لذلك\" و \"بسبب\"): ضع كلمة \"لذلك\" قبل الجملة المطلوبة. إذا استقام المعنى (اجتهد.. لذلك حصل على التفوق) فهي نتيجة. أما إذا استقام المعنى بوضع كلمة \"بسبب\" فهي تعليل/سبب."}, {"q": "معنى كلمة \"متقاعس\" في جملة: \"الناجح يبادر بالعمل، أما المتقاعس فيؤجل عمل اليوم إلى الغد\":", "options": {"أ": "النشيط،", "ب": "المتكاسل،", "ج": "المريض،", "د": "المتسرع)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) المتكاسل.", "strategy": "استراتيجية الحل الخاطف (الموازنة العكسية): كلمة \"أما\" تفيد المقارنة العكسية (التضاد). بما أن الطرف الأول هو \"الناجح الذي يبادر\"، فالطرف الثاني \"المتقاعس\" يجب أن يكون عكسه تماماً (المتكاسل الذي يؤجل). استنتجنا المعنى من هندسة الجملة وليس من القاموس."}, {"q": "إذا سرد الكاتب في النص أرقاماً وإحصائيات لنسب التلوث دون إبداء رأيه الشخصي أو استخدام صفات عاطفية، فإن موقف الكاتب يُعد:", "options": {"أ": "متعاطفاً،", "ب": "ساخراً،", "ج": "موضوعياً،", "د": ""}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) موضوعياً.", "strategy": "استراتيجية الحل الخاطف (لغة الأرقام): (حقائق + أرقام + خلو من الصفات الانفعالية) = كاتب موضوعي (حيادي). بمجرد أن ترى الكاتب يعتمد على الإحصاءات، اختر \"موضوعي\"."}, {"q": "عندما يقول الكاتب في النص: \"وهل يخفى القمر؟\" أو \"أليس الله بأحكم الحاكمين؟\"، فإن الغرض من الاستفهام هنا هو:", "options": {"أ": "التعجب،", "ب": "التقرير،", "ج": "النفي،", "د": "التوبيخ)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) التقرير (الإثبات).", "strategy": "استراتيجية الحل الخاطف (سؤال البديهيات): إذا كان السؤال مطروحاً وليس الغرض منه انتظار إجابة لأن الإجابة معروفة وبديهية (نعم بالتأكيد)، فإن غرضه البلاغي هو (التقرير) أي حمل المخاطب على الإقرار بالشيء."}, {"q": "إذا كان السؤال على النص يبدأ بـ \"متى وقعت معركة...\" أو \"كم عدد الحاضرين...\"، فأي أنواع القراءة تستخدم لاستخراج الإجابة؟", "options": {"أ": "التحليلية،", "ب": "الناقدة،", "ج": "التمشيطية،", "د": "الجهرية)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) التمشيطية.", "strategy": "استراتيجية الحل الخاطف (صيد البصريات): الأسئلة التي تبدأ بـ (متى، كم، أين) تبحث عن (تاريخ، رقم، مكان). أنت هنا لا تقرأ الكلمات، بل تمرر عينك بسرعة كالمشط على النص باحثاً عن شكل الرقم أو السنة فقط. هذه هي (القراءة التمشيطية - Scanning)."}, {"q": "أي الجمل التالية المستخرجة من النص تعتبر (حقيقة) وليست رأياً؟", "options": {"أ": "مدينة أبها أجمل مدن المملكة،", "ب": "الرياض عاصمة المملكة العربية السعودية،", "ج": "التعليم عن بعد أفضل من الحضوري،", "د": "تخصص العلوم ممتع جداً)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الرياض عاصمة المملكة.", "strategy": "استراتيجية الحل الخاطف (منظف الصفات): الرأي يمتلئ بـ (أفعل التفضيل والصفات الذاتية: أجمل، أفضل، ممتع). الحقيقة جملة مجردة من المشاعر ويمكن إثباتها بالدليل القاطع (الرياض عاصمة). اختر الجملة الخالية من المشاعر."}, {"q": "ملعب رياضي مستطيل الشكل، طوله 40 متراً وعرضه 20 متراً. ما مساحته الإجمالية؟", "options": {"أ": "60،", "ب": "120،", "ج": "800،", "د": "1600)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) 800.", "strategy": "استراتيجية الحل الخاطف (قاعدة عزل الأصفار): مساحة المستطيل = الطول × العرض. في الحساب الذهني، لا تضرب الأرقام الكبيرة ببعضها. اضرب الأرقام الصحيحة أولاً (4 × 2 = 8)، ثم اجمع الأصفار الموجودة في الرقمين وأنزلها (صفرين). النتيجة 800 فوراً."}, {"q": "في رسم بياني دائري يمثل هوايات الطلاب، إذا كان قطاع \"السباحة\" يمثل زاوية قائمة (90 درجة)، فما هي النسبة المئوية للطلاب الذين يفضلون السباحة؟", "options": {"أ": "50%،", "ب": "25%،", "ج": "90%،", "د": "100%)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) 25%.", "strategy": "استراتيجية الحل الخاطف (الربط البصري الثابت): الدائرة الكاملة 360 درجة تمثل النسبة الكاملة (100%). الزاوية القائمة (90 درجة) تمثل بصرياً (ربع الدائرة). وربع المئة هو 25%. اربط دائماً بين الزاوية القائمة ونسبة الـ 25%."}, {"q": "عداء يقطع مسافة 12 كيلومتراً في ساعة واحدة. كم دقيقة يحتاجها لقطع مسافة 3 كيلومترات بنفس السرعة؟", "options": {"أ": "15 دقيقة،", "ب": "30 دقيقة،", "ج": "45 دقيقة،", "د": "10 دقائق)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) 15 دقيقة.", "strategy": "استراتيجية الحل الخاطف (التناسب العكسي السريع): تجنب القوانين المعقدة. الـ 3 كيلومترات هي بالضبط (ربع) المسافة الإجمالية (12 كم). إذن سيحتاج إلى (ربع) الوقت. ربع الساعة (60 دقيقة) هو 15 دقيقة."}, {"q": "مثلث زاويتان فيه قياسهما 50 و 70 درجة. ما قياس الزاوية الثالثة؟", "options": {"أ": "60،", "ب": "90،", "ج": "180،", "د": "50)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) 60.", "strategy": "استراتيجية الحل الخاطف (تكملة الـ 180): مجموع زوايا أي مثلث في العالم دائمًا 180 درجة. اجمع الزاويتين المعطاتين سريعاً (50 + 70 = 120). الرقم المتبقي للوصول إلى 180 هو 60 درجة."}, {"q": "في مجموعة اختبارات للياقة البدنية، كانت الدرجات كالتالي: (7، 5، 8، 7، 9، 7، 5). ما هو المنوال لهذه الدرجات؟", "options": {"أ": "5،", "ب": "7،", "ج": "8،", "د": "9)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) 7.", "strategy": "استراتيجية الحل الخاطف (الترجمة المباشرة للمصطلح): مصطلح \"المنوال\" يعني ببساطة شديدة (الرقم الأكثر تكراراً). بمسحة بصرية سريعة، الرقم 7 تكرر ثلاث مرات، وهو الأكثر. استخرجه فوراً وانتقل للسؤال التالي."}, {"q": "أب عمره 40 سنة، وابنه عمره 10 سنوات. بعد كم سنة يصبح عمر الأب ضعف عمر الابن؟", "options": {"أ": "5 سنوات،", "ب": "10 سنوات،", "ج": "15 سنة،", "د": "20 سنة)"}, "correct": "د", "answer_text": "الإجابة الصحيحة: د) 20 سنة.", "strategy": "استراتيجية الحل الخاطف (التجريب الذهني للخيارات): بدلاً من كتابة معادلات جبرية معقدة، جرب الخيارات بجمعها مع العمرين. جرب الخيار (د) 20 سنة: الابن سيصبح (10 + 20 = 30)، والأب سيصبح (40 + 20 = 60). الـ 60 هي فعلاً ضعف الـ 30، إذن هو الخيار الصحيح."}, {"q": "نسبة المعلمين إلى الطلاب في مدرسة هي 1 إلى 15. إذا كان إجمالي عدد الطلاب 300 طالب، فكم عدد المعلمين؟", "options": {"أ": "10،", "ب": "15،", "ج": "20،", "د": "30)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) 20.", "strategy": "استراتيجية الحل الخاطف (القسمة المباشرة): النسبة (1 : 15) تعني أن كل 15 طالباً يقابلهم معلم واحد. اقسم إجمالي الطلاب على 15 ذهنياً (300 ÷ 15). للتبسيط: خذ الـ 30 واقسمها على 15 الناتج 2، وأنزل الصفر، النتيجة 20 معلماً."}, {"q": "ما هو الوسيط للأعداد التالية: (3، 8، 1، 5، 9)؟", "options": {"أ": "1،", "ب": "5،", "ج": "8،", "د": "3)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) 5.", "strategy": "استراتيجية الحل الخاطف (شرط الترتيب المسبق): لا تخلط بين الوسط (وهو المجموع على العدد) وبين \"الوسيط\". الوسيط يطلب منك شيئاً واحداً: رتب الأعداد تصاعدياً أولاً (1، 3، 5، 8، 9)، ثم اختر الرقم الذي يقع في المنتصف تماماً. الرقم هو 5."}, {"q": "صندوق به 3 كرات حمراء، وكرتان زرقاء، و5 كرات خضراء. ما احتمال سحب كرة زرقاء عشوائياً؟", "options": {"أ": "20%،", "ب": "30%،", "ج": "50%،", "د": "10%)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) 20%.", "strategy": "استراتيجية الحل الخاطف (الجزء على الكل): مجموع الكرات الكلي = 10. عدد الكرات الزرقاء المستهدفة = 2. الاحتمال هو 2 من 10 (أي 2/10). لتحويلها إلى نسبة مئوية، أضف صفراً لتصبح 20 من 100، أي 20%."}, {"q": "صرف معلم ثلث راتبه على الإيجار، ونصف المتبقي على المصاريف. ما هو الكسر الذي يمثل ما تبقى من الراتب؟", "options": {"أ": "ثلث،", "ب": "سدس،", "ج": "نصف،", "د": "ربع)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) ثلث.", "strategy": "استراتيجية الحل الخاطف (الرسم التخيلي): تخيل الراتب كفطيرة مقسمة إلى 3 قطع. صرف قطعة واحدة (الثلث). تبقت قطعتان. ثم صرف (نصف المتبقي)، أي صرف قطعة واحدة من القطعتين. لم يتبقَ له سوى قطعة واحدة من أصل الثلاثة الأساسية. إذن المتبقي هو (الثلث)."}, {"q": "يهدف المعلم من إشراك الطلاب في أداء مهارة \"التمرير المرتد\" في كرة السلة بشكل متوافق إلى تحقيق هدف ضمن المجال:", "options": {"أ": "المعرفي،", "ب": "الوجداني،", "ج": "المهاري،", "د": "الاجتماعي)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) المهاري (النفس حركي).", "strategy": "استراتيجية الحل الخاطف (مفتاح الأداء العضلي): أي هدف يتطلب تدخلاً جسدياً، توافقاً عصبياً عضلياً، أو أداءً عملياً حركياً (مثل المهارات الرياضية أو التجارب المعملية) يُصنف فوراً تحت المجال \"المهاري\"."}, {"q": "أثناء تدريب الطلاب على أداء حركي جديد، لاحظ المعلم خطأً في وقفة الاستعداد، فقام بإيقاف الأداء وتصحيح الخطأ مباشرة. هذا التقويم يسمى:", "options": {"أ": "قبلي،", "ب": "تكويني،", "ج": "ختامي،", "د": "تشخيصي)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) تكويني.", "strategy": "استراتيجية الحل الخاطف (الملازمة الزمنية): كلمة (أثناء) أو (مباشرة خلال الأداء) تعني أن التقويم يحدث بالتزامن مع التعلم لتعديل المسار. هذا هو المعنى الحرفي للتقويم (التكويني/البنائي)."}, {"q": "أي الكلمات الآتية تنتهي بتاء مربوطة (ة) ويجب وضع نقطتين عليها؟", "options": {"أ": "مياه،", "ب": "اتجاه،", "ج": "مباراة،", "د": "يشبه)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) مباراة.", "strategy": "استراتيجية الحل الخاطف (اختبار التنوين السري): للتمييز بين (ه) و (ة) في ثانية واحدة، انطق الكلمة مع التنوين (ضم أو فتح)."}, {"q": "إذا كان متوسط درجات ٣ طلاب هو ٨، ومجموع درجات طالبين منهم ١٤، فكم درجة الطالب الثالث؟", "options": {"أ": "١٠،", "ب": "١٢،", "ج": "٨،", "د": "٢٤)"}, "correct": "أ", "answer_text": "الإجابة الصحيحة: أ) ١٠.", "strategy": "استراتيجية الحل الخاطف (قاعدة المجموع السري): 1. اضرب (المتوسط × العدد) لتكتشف المجموع الكلي: ٨ × ٣ = ٢٤."}, {"q": "انتقال المعلم بسلاسة ومرونة من نشاط الإحماء إلى النشاط الرئيسي، ثم إلى الختام، دون إحداث فراغ أو تشتت للطلاب يُعرف بـ:", "options": {"أ": "التداخل،", "ب": "الزخم،", "ج": "التغذية الراجعة،", "د": "اليقظة)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) الزخم (Momentum).", "strategy": "استراتيجية الحل الخاطف (مفتاح الاستمرارية التدفقية): غياب \"الأوقات الميتة\" أو الفراغات بين الأنشطة، واستمرار تدفق الدرس بسلاسة يُسمى في علوم الإدارة الصفية بـ (الزخم)."}, {"q": "الكلمة المضادة (عكس) لكلمة \"مكتظ\" في النص هي:", "options": {"أ": "ممتلئ،", "ب": "مزدحم،", "ج": "خاوٍ،", "د": "واسع)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) خاوٍ.", "strategy": "استراتيجية الحل الخاطف (قاعدة الاستبعاد للترادف): \"ممتلئ\" و\"مزدحم\" هما مرادفان لمعنى مكتظ، فنستبعدهما. عكس الاكتظاظ والامتلاء هو الفراغ (خاوٍ). لا تختر \"واسع\" لأنها عكس \"ضيق\"."}, {"q": "إدراك الطالب أن المشي للأمام ١٠ خطوات يمكن إبطاله بالمشي للخلف ١٠ خطوات للعودة لنقطة البداية، يشير إلى مبد", "options": {"أ": "الاحتفاظ،", "ب": "المقلوبية،", "ج": "التمركز حول الذات،", "د": ""}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) المقلوبية (المعكوسية - Reversibility).", "strategy": "استراتيجية الحل الخاطف (عكس الاتجاه الذهني والبدني): القدرة على تخيل \"عكس\" الإجراء للعودة لنقطة الصفر (مثل الجمع عكس الطرح، أو التقدم عكس التراجع) هو التعريف الدقيق لمبدأ (المقلوبية)، ويحدث في مرحلة العمليات المحسوسة."}, {"q": "فصل به ٣٠ طالباً، غاب سدسهم (١/٦). كم عدد الطلاب الحاضرين؟", "options": {"أ": "٥،", "ب": "٢٥،", "ج": "١٥،", "د": "٢٠)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) ٢٥.", "strategy": "استراتيجية الحل الخاطف (القسمة ثم الطرح): 1. اقسم العدد الكلي على المقام لمعرفة الغائبين: ٣٠ ÷ ٦ = ٥ طلاب غائبين. (احذر الفخ في الخيار أ)."}, {"q": "المساعدة المؤقتة التي يقدمها المعلم للطالب ليتمكن من إنجاز مهارة لا يستطيع إنجازها بمفرده، ثم يقوم المعلم بسحب هذه المساعدة تدريجياً كلما تحسن أداء الطالب، تسمى:", "options": {"أ": "التعزيز السلبي،", "ب": "السقالات التعليمية،", "ج": "الاستبصار،", "د": "النمذجة)"}, "correct": "ب", "answer_text": "الإجابة الصحيحة: ب) السقالات التعليمية (Scaffolding).", "strategy": "استراتيجية الحل الخاطف (مفتاح الدعم المؤقت): عبارة (مساعدة مؤقتة + سحب تدريجي) تشبه تماماً السقالات التي توضع لبناء العمارة ثم تُزال عند اكتمال البناء. هذا المفهوم ابتكره \"فيجوتسكي\" لدعم المتعلم."}, {"q": "العالم المسلم الذي برز في تأصيل التربية الإسلامية وربطها بإصلاح القلوب والجوارح، وركز في كتاباته على \"تزكية النفس\" وتوازنها كمنهج متكامل للتعلم والارتقاء هو:", "options": {"أ": "ابن خلدون،", "ب": "الخوارزمي،", "ج": "ابن القيم،", "د": "الإدريسي)"}, "correct": "ج", "answer_text": "الإجابة الصحيحة: ج) ابن القيم.", "strategy": "استراتيجية الحل الخاطف (مفتاح تزكية القلوب): في أسئلة الأصول الإسلامية، ابن خلدون يرتبط بعلم الاجتماع والمقدمة، والخوارزمي بالرياضيات. أما التركيز العميق على أمراض القلوب، التزكية، والتوازن الروحي والجسدي فهو البصمة المعرفية الدقيقة لـ \"ابن القيم\"."}];
+</script>
+<script>
+
+// ==================== EXAM STATE ====================
+let examQuestions = [];
+let currentQIdx = 0;
+let userAnswers = {};
+let examTimer = null;
+let examSeconds = 150 * 60;
+let examStarted = false;
+let reviewMode = false;
+
+// ==================== INIT UI ====================
+
+function initUI() {
+  renderDomains();
+  renderTheories();
+  renderStrategies();
+}
+
+function renderDomains() {
+  const grid = document.getElementById('domainsGrid');
+  grid.innerHTML = DOMAINS.map((domain, di) => `
+    <div class="domain-card ${domain.color}" id="domain-${di}">
+      <div class="domain-header" onclick="toggleDomain(${di})">
+        <div class="domain-icon">${domain.icon}</div>
+        <div class="domain-info">
+          <div class="domain-name">${domain.name}</div>
+          <div class="domain-meta">${domain.standards.length} معايير عامة</div>
+        </div>
+        <div class="domain-weight">${domain.weight}</div>
+        <div class="domain-arrow">›</div>
+      </div>
+      <div class="domain-body">
+        ${domain.standards.map((std, si) => `
+          <div class="standard-item" id="std-${di}-${si}">
+            <div class="standard-header" onclick="toggleStandard(${di}, ${si})">
+              <div class="standard-num">${std.num}</div>
+              <div class="standard-name">${std.name}</div>
+              <div class="standard-weight-badge">${std.weight}</div>
+            </div>
+            <div class="standard-body">
+              <p class="standard-desc">${std.desc}</p>
+              <ul class="indicators-list">
+                ${std.indicators.map(ind => `<li>${ind}</li>`).join('')}
+              </ul>
+              <div class="strategy-box">
+                <h4>⚡ استراتيجيات الحل السريع</h4>
+                <ul>
+                  ${std.strategies.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTheories() {
+  const grid = document.getElementById('theoriesGrid');
+  grid.innerHTML = THEORIES.map(t => `
+    <div class="theory-card" style="--theory-color:${t.color}">
+      <div class="theory-name">${t.name}</div>
+      <div class="theory-founder">${t.founder}</div>
+      <ul class="theory-points">
+        ${t.points.map(p => `<li>${p}</li>`).join('')}
+      </ul>
+    </div>
+  `).join('');
+}
+
+function renderStrategies() {
+  const grid = document.getElementById('strategiesGrid');
+  grid.innerHTML = STRATEGIES.map(s => `
+    <div class="strategy-card">
+      <h3>${s.title}</h3>
+      <p>${s.content}</p>
+      <div>${s.keys.map(k => `<span class="key-tag">${k}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+function toggleDomain(di) {
+  const card = document.getElementById(`domain-${di}`);
+  card.classList.toggle('open');
+}
+
+function toggleStandard(di, si) {
+  const item = document.getElementById(`std-${di}-${si}`);
+  item.classList.toggle('open');
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`section-${id}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ==================== EXAM ====================
+
+function startExam() {
+  if (QUESTION_BANK.length < 10) {
+    alert('بنك الأسئلة غير محمّل بشكل صحيح');
+    return;
+  }
+  document.getElementById('loadingOverlay').classList.add('show');
+  setTimeout(() => {
+    // Shuffle and pick 120 questions
+    const shuffled = [...QUESTION_BANK].sort(() => Math.random() - 0.5);
+    examQuestions = shuffled.slice(0, Math.min(120, shuffled.length));
+    // Shuffle options for each question
+    examQuestions = examQuestions.map(q => {
+      const letters = Object.keys(q.options);
+      const shuffledLetters = [...letters].sort(() => Math.random() - 0.5);
+      const newOptions = {};
+      const letterMap = {};
+      shuffledLetters.forEach((origLetter, newIdx) => {
+        const newLetter = letters[newIdx];
+        newOptions[newLetter] = q.options[origLetter];
+        if (origLetter === q.correct) letterMap.correct = newLetter;
+      });
+      return { ...q, options: newOptions, correct: letterMap.correct || q.correct };
+    });
+
+    currentQIdx = 0;
+    userAnswers = {};
+    examSeconds = 150 * 60;
+    reviewMode = false;
+
+    document.getElementById('exam-section').classList.add('active');
+    document.getElementById('questionArea').style.display = 'block';
+    document.getElementById('resultsArea').style.display = 'none';
+    document.getElementById('loadingOverlay').classList.remove('show');
+
+    renderQuestion();
+    startTimer();
+  }, 800);
+}
+
+function startTimer() {
+  if (examTimer) clearInterval(examTimer);
+  examTimer = setInterval(() => {
+    examSeconds--;
+    updateTimerDisplay();
+    if (examSeconds <= 0) {
+      clearInterval(examTimer);
+      finishExam();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(examSeconds / 60);
+  const secs = examSeconds % 60;
+  const timerEl = document.getElementById('examTimer');
+  timerEl.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  timerEl.className = 'exam-timer';
+  if (examSeconds < 300) timerEl.classList.add('danger');
+  else if (examSeconds < 900) timerEl.classList.add('warning');
+}
+
+function renderQuestion() {
+  if (currentQIdx >= examQuestions.length) { finishExam(); return; }
+
+  const q = examQuestions[currentQIdx];
+  const total = examQuestions.length;
+  const answered = userAnswers[currentQIdx];
+  const progress = ((currentQIdx + 1) / total * 100).toFixed(1);
+
+  document.getElementById('examProgressFill').style.width = progress + '%';
+  document.getElementById('examCounter').textContent = `${currentQIdx + 1} / ${total}`;
+  document.getElementById('prevBtn').style.display = currentQIdx > 0 ? 'block' : 'none';
+
+  const letters = ['أ', 'ب', 'ج', 'د'];
+  const isAnswered = answered !== undefined && answered !== null;
+
+  let optionsHTML = letters.map(letter => {
+    if (!q.options[letter]) return '';
+    let cls = 'option-btn';
+    if (isAnswered) {
+      cls += ' disabled';
+      if (letter === q.correct) cls += ' correct';
+      else if (letter === answered) cls += ' wrong';
+    }
+    return `
+      <li>
+        <button class="${cls}" onclick="selectAnswer('${letter}')" ${isAnswered ? 'disabled' : ''}>
+          <span class="option-letter">${letter}</span>
+          <span>${q.options[letter]}</span>
+        </button>
+      </li>
+    `;
+  }).join('');
+
+  let revealHTML = '';
+  if (isAnswered) {
+    revealHTML = `
+      <div class="answer-reveal show">
+        <h4>✅ ${answered === q.correct ? 'أحسنت! الإجابة صحيحة' : `الإجابة الصحيحة: ${q.correct}) ${q.options[q.correct] || ''}`}</h4>
+        <p>${q.answer_text || ''}</p>
+        ${q.strategy ? `<div class="strategy-reveal"><h5>💡 استراتيجية الحل السريع</h5><p>${q.strategy}</p></div>` : ''}
+      </div>
+    `;
+  }
+
+  document.getElementById('questionArea').innerHTML = `
+    <div class="question-card">
+      <div class="question-num-badge">📝 السؤال ${currentQIdx + 1}</div>
+      <p class="question-text">${q.q}</p>
+      <ul class="options-list">${optionsHTML}</ul>
+      ${revealHTML}
+    </div>
+  `;
+
+  document.getElementById('nextBtn').textContent = currentQIdx === examQuestions.length - 1 ? 'إنهاء الاختبار ✓' : 'التالي →';
+  document.getElementById('skipBtn').style.display = isAnswered ? 'none' : 'inline-block';
+}
+
+function selectAnswer(letter) {
+  if (userAnswers[currentQIdx] !== undefined) return;
+  userAnswers[currentQIdx] = letter;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentQIdx < examQuestions.length - 1) {
+    currentQIdx++;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  } else {
+    finishExam();
+  }
+}
+
+function prevQuestion() {
+  if (currentQIdx > 0) {
+    currentQIdx--;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+}
+
+function skipQuestion() {
+  if (userAnswers[currentQIdx] === undefined) {
+    userAnswers[currentQIdx] = null; // skipped
+  }
+  nextQuestion();
+}
+
+function finishExam() {
+  clearInterval(examTimer);
+  let correct = 0, wrong = 0, skipped = 0;
+  examQuestions.forEach((q, i) => {
+    const ans = userAnswers[i];
+    if (ans === null || ans === undefined) skipped++;
+    else if (ans === q.correct) correct++;
+    else wrong++;
+  });
+
+  const total = examQuestions.length;
+  const pct = Math.round(correct / total * 100);
+  const pass = pct >= 60;
+
+  let grade = '';
+  if (pct >= 90) grade = 'ممتاز 🏆';
+  else if (pct >= 80) grade = 'جيد جداً ⭐';
+  else if (pct >= 70) grade = 'جيد 👍';
+  else if (pct >= 60) grade = 'مقبول ✓';
+  else grade = 'يحتاج مراجعة 📚';
+
+  document.getElementById('questionArea').style.display = 'none';
+  document.getElementById('resultsArea').style.display = 'block';
+  document.getElementById('resultsArea').innerHTML = `
+    <div class="results-card">
+      <div class="results-circle" style="--pct:${pct * 3.6}deg">
+        <div class="results-circle-inner">
+          <div class="results-score">${correct}</div>
+          <div class="results-total">من ${total}</div>
+        </div>
+      </div>
+      <h2 class="results-title">${grade}</h2>
+      <p class="results-subtitle">نسبة الإجابات الصحيحة: ${pct}% — ${pass ? '✅ اجتزت الاختبار' : '❌ لم تجتز الاختبار'}</p>
+      <div class="results-breakdown">
+        <div class="breakdown-item">
+          <div class="breakdown-num correct">${correct}</div>
+          <div class="breakdown-label">صحيح</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-num wrong">${wrong}</div>
+          <div class="breakdown-label">خطأ</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-num skip">${skipped}</div>
+          <div class="breakdown-label">محذوف</div>
+        </div>
+      </div>
+      <div class="results-actions">
+        <button class="btn-primary" onclick="showReview()">📋 مراجعة الإجابات</button>
+        <button class="btn-secondary" onclick="startExam()">🔄 اختبار جديد</button>
+        <button class="btn-secondary" onclick="closeExam()">🏠 الرئيسية</button>
+      </div>
+    </div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+function showReview() {
+  const reviewHTML = examQuestions.map((q, i) => {
+    const ans = userAnswers[i];
+    let status, badge, cls;
+    if (ans === null || ans === undefined) {
+      status = 'محذوف'; badge = 'badge-skip'; cls = 'skipped';
+    } else if (ans === q.correct) {
+      status = 'صحيح ✓'; badge = 'badge-correct'; cls = 'answered-correct';
+    } else {
+      status = 'خطأ ✗'; badge = 'badge-wrong'; cls = 'answered-wrong';
+    }
+
+    const letters = ['أ', 'ب', 'ج', 'د'];
+    const optsHTML = letters.filter(l => q.options[l]).map(letter => {
+      let optCls = 'neutral-opt';
+      if (letter === q.correct) optCls = 'correct-opt';
+      else if (letter === ans) optCls = 'wrong-opt';
+      return `<div class="review-option ${optCls}">${letter}) ${q.options[letter]}</div>`;
+    }).join('');
+
+    return `
+      <div class="review-question ${cls}">
+        <div class="review-q-header">
+          <span class="review-status-badge ${badge}">${status}</span>
+          <div class="review-q-text">${i+1}. ${q.q}</div>
+        </div>
+        <div class="review-options">${optsHTML}</div>
+        ${q.answer_text ? `<div class="review-answer-box">💡 ${q.answer_text}${q.strategy ? '<br><br>⚡ ' + q.strategy.substring(0,200) + '...' : ''}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('resultsArea').innerHTML = `
+    <div style="max-width:800px;margin:0 auto;padding:16px">
+      <div style="display:flex;gap:12px;margin-bottom:24px;align-items:center">
+        <button class="btn-primary" onclick="startExam()">🔄 اختبار جديد</button>
+        <button class="btn-secondary" onclick="closeExam()">🏠 الرئيسية</button>
+      </div>
+      <h2 style="font-size:18px;font-weight:800;color:var(--primary);margin-bottom:16px">📋 مراجعة جميع الإجابات</h2>
+      ${reviewHTML}
+    </div>
+  `;
+}
+
+function closeExam() {
+  clearInterval(examTimer);
+  document.getElementById('exam-section').classList.remove('active');
+}
+
+function confirmCloseExam() {
+  if (confirm('هل تريد إنهاء الاختبار؟ ستُفقد إجاباتك الحالية.')) {
+    closeExam();
+  }
+}
+
+// ==================== BOOT ====================
+document.addEventListener('DOMContentLoaded', initUI);
+</script>
+</body>
+</html>
